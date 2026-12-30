@@ -1,7 +1,12 @@
 /pdf/
 /.translation/
 /index.html
-/public/
+/public/*
+!/public/index.html
+!/public/assets/
+/public/assets/*
+!/public/assets/original.pdf
+!/public/assets/page-*.jpg
 /.vercel/
 /zh.json
 /alignment.json

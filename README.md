@@ -4,7 +4,7 @@
 
 ## 本地构建
 
-在项目根目录使用 Python 3.12。请自行获取有权使用的材料，仓库不包含论文、译文、翻译模型或生成的 HTML。
+在线版产物已纳入 Git，可直接运行 `python preview.py --online`。如需重新构建，请在项目根目录使用 Python 3.12。仓库不包含翻译模型、独立的翻译与对齐数据或离线版 HTML。
 
 1. 从[岭南大学论文库](https://commons.ln.edu.hk/otd/277/)获取 PDF，保存为 `pdf/Big tech dream.pdf`。
 2. 安装依赖：`python -m pip install -r requirements.txt`。
@@ -33,10 +33,10 @@ python scripts/build.py
 
 ## 使用 Vercel 个人部署
 
-两版都包含全文。仅在有权托管时部署，不要将产物提交到公开仓库。在线版 PDF 是能被直接请求的静态文件，禁止搜索引擎收录不等于访问控制。
+两版都包含全文。`public/` 包含论文 PDF、译文和图表。仅在有权托管时部署。个人使用请使用私有仓库，Vercel 访问保护不会限制 GitHub 上的文件下载，禁止搜索引擎收录也不等于访问控制。
 
 1. 在 Vercel 准备一个独立项目，选择 Other，根目录为项目根目录。先配置[部署保护](https://vercel.com/docs/deployment-protection)，确认覆盖预览和生产域名（All Deployments）。如果无法保护目标地址，请先保持本地使用。
-2. 在本地安装 Vercel CLI 并登录，运行 `vercel link` 关联上述项目。不要直接从公开 Git 仓库自动构建：仓库中没有论文、译文和构建产物。
+2. 可关联包含 `public/` 的私有 Git 仓库自动部署。源码变更后，先在本地重建在线版，将更新后的 `public/` 一同提交并推送。若改用手动部署，安装 Vercel CLI 并登录，运行 `vercel link` 关联上述项目，再执行以下步骤。
 3. 运行 `python scripts/build.py --online` 并预览。检查 `public/` 仅包含本次生成的首页、图表和 PDF。
 4. 在项目根目录运行 `vercel deploy` 创建预览。用未登录窗口确认首页和 `/assets/original.pdf` 都受到保护，登录后验证阅读、图表及 PDF。确认后如需上线，再运行 `vercel deploy --prod` 并复查生产地址的保护。
 
