@@ -72,11 +72,12 @@ python scripts/build.py                 # 重建所有作品，需要对应的�
 cd books/big-tech-dream
 python prepare.py --extract
 python translate.py
-python align.py
 cd ../..
 python scripts/build.py big-tech-dream
 ```
 
-已有 zh.json 和 alignment.json 时，调整界面只需最后一步。校订译文时保留英文键及顺序，已有译文不会自动覆盖。引用核验结果是历史快照，不保证外部链接持续可用。audit_report.py 依赖未发布的本地核验记录，正常构建无需运行。
+已有本地 PDF 和作品目录中的 `.translation/attention.json` 时，只需最后一步。正文译文来自 `revisions.json`（前言、第一、二、八章）与 `translation-*.json`（其余章节），误拆段落的合并规则和译文在 `joined*.json`，图表、附录与文献题名分别在 `figures-*.json`、`titles-*.json`。校订时修改对应中文值，保留原文键。构建时重新计算词义位置，不以旧机译填充缺译。
+
+引用核验结果是历史快照，不保证外部链接持续可用。audit_report.py 依赖未发布的本地核验记录，正常构建无需运行。
 
 翻译模型使用 Argos 打包的 OPUS-MT（Jörg Tiedemann、Santhosh Thottingal，原模型 CC BY 4.0）。机器翻译和词义对齐仅供参考。

@@ -204,6 +204,25 @@ foggy 起了雾
 blurred 模糊不清
 scorchingly 晒得人睁不开眼
 bright 睁不开眼
+gig 零工
+non-compete,non-competition 竞业限制
+agreement,agreements 协议
+deskill 去技能化
+icts,ict 信息与通信技术
+resistance 反抗|抗争
+recruitment 招聘
+participation,participant 参与式
+observation 观察
+compensation 补偿|赔偿
+liquidated 违约金
+pinduoduo 拼多多
+mobility 流动
+knowledge 知识
+internships 实习
+courses,course 生命历程
+platform,platforms 平台
+activism 劳工行动
+semi-structured 半结构式
 """.strip().splitlines():
  keys,values=line.split()
  for k in keys.split(','):terms.setdefault(k,[]).extend(v for v in values.split('|') if v not in terms[k])
@@ -294,10 +313,14 @@ def align(text,zh):
    data.extend((base+m.start(),base+m.end(),u,v))
  return data
 
-if __name__=='__main__':
+def load_attention():
+ global jobs,cache,opening
  jobs,cache=json.loads(Path('.translation/attention.json').read_text('utf8'))
- zh=json.loads(Path('zh.json').read_text('utf8'))
  opening=set(list(jobs)[1:6])
+
+if __name__=='__main__':
+ load_attention()
+ zh=json.loads(Path('zh.json').read_text('utf8'))
  output={t:align(t,z) for t,z in zh.items()}
  print('words',sum(len(x)//4 for x in output.values()),'context',sum(i<0 for x in output.values() for i in x[2::4]))
  Path('alignment.json').write_text(json.dumps(output,ensure_ascii=False,separators=(',',':')),'utf8')

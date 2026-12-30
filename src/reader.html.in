@@ -95,7 +95,18 @@ mark{background:#ffda8c;color:#35231a}
 .dual section>:has(>.zh):after{position:absolute;content:'';left:50%;top:0;bottom:0;border-left:1px solid var(--line)}
 .dual section>:has(>.zh):hover:after{border-color:var(--red)}
 .dual section>h2:first-child+p>.en:first-letter{float:left;font:3.5em/.88 Georgia;color:var(--red);margin:.06em .1em 0 0}
-.dual figure,.dual section>p:not(:has(.zh)){max-width:760px;margin-inline:auto}
+.dual section>p:not(:has(.zh)){max-width:760px;margin-inline:auto}
+.dual figure{align-items:start}
+.dual figure img{max-width:100%}
+.dual figure figcaption{min-width:0;font-size:.88em}
+figcaption p:first-child,.dual .ref-zh{color:var(--red);font-weight:600}
+.ref-zh{display:none}
+.dual .ref-zh{display:block;margin-bottom:.45em;line-height:1.6}
+.table-scroll{overflow-x:auto;margin-bottom:1em}
+.table-scroll table{border-collapse:collapse;font:14px/1.65 'Segoe UI','Microsoft YaHei',sans-serif;overflow-wrap:normal;width:100%}
+.table-scroll td,.table-scroll th{border:1px solid var(--line);padding:7px;min-width:6em;text-align:left;vertical-align:top}
+.table-scroll table:has(th:nth-child(7)) :is(th,td):is(:nth-child(3),:nth-child(4)){min-width:3.5em}
+.table-scroll th{background:var(--rail)}
 .dual blockquote{padding:0;border:0}
 .dual blockquote>span{padding-left:1em;border-left:2px solid var(--red)}
 @media(max-width:760px){
@@ -276,7 +287,7 @@ dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 <div class="author"><b>@@AUTHOR@@</b><i>·</i>@@PUBLISHER@@<i>·</i>@@YEAR@@</div>
 </div>
 @@BIO@@
-<div class="languages" lang="zh-CN"><span>英文原文<small class="guide">悬停对照译词 · 点击固定</small></span><span>简体中文<small>机器翻译 · 仅供参考</small></span></div>
+<div class="languages" lang="zh-CN"><span>英文原文<small class="guide">悬停对照译词 · 点击固定</small></span><span>简体中文<small>AI 译文 · 仅供参考</small></span></div>
 <section>@@BODY@@</section>
 <div id="chapterEnd" lang="zh-CN" hidden><button id="prevEnd"></button><button id="nextEnd"></button></div>
 </article></main>
@@ -423,8 +434,9 @@ $('#finder input').oninput=e=>{
  let q=e.target.value.trim().toLowerCase();results.replaceChildren()
  if(!q)return
  for(let el of blocks){
- let s=(el.querySelector('.en')||el).textContent.trim(),i=s.toLowerCase().indexOf(q)
- if(i<0&&state.dual){s=el.querySelector('.zh')?.textContent||'';i=s.toLowerCase().indexOf(q)}
+ let s=(el.querySelector('.en,.ref-text')||el).textContent.trim(),i=s.toLowerCase().indexOf(q)
+ if(!state.dual&&el.matches('figure'))continue
+ if(i<0&&state.dual){s=el.querySelector('.zh,.ref-zh')?.textContent||'';i=s.toLowerCase().indexOf(q)}
  if(i<0)continue
  let b=document.createElement('button'),m=document.createElement('mark')
  m.textContent=s.slice(i,i+q.length)
@@ -483,7 +495,7 @@ function original(n){
  window.open('assets/original.pdf#page='+n,'_blank','noopener')
 }
 $('#pdf').onclick=()=>original(chapters[active].pages[locate(chapters[active].pages)].dataset.p)
-if(!$('#pdf').hidden)all('figure').forEach(f=>f.onclick=()=>original(f.dataset.p))
+if(!$('#pdf').hidden)all('figure').forEach(f=>f.onclick=e=>{if(e.target.matches('img'))original(f.dataset.p)})
 setSidebar(!mobile.matches)
 resume()
 let layoutWidth=innerWidth,wasMobile=mobile.matches

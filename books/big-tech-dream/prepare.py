@@ -1,6 +1,7 @@
 """在项目根目录运行 python scripts/build.py，生成阅读器。"""
 import argparse, shutil, fitz, html, pathlib, re, json, sys
 import citations
+from revisions import combine, revise, repair_quote, join_fragments
 P = pathlib.Path
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--extract',action='store_true')
@@ -79,8 +80,13 @@ if args.extract:
     P('.translation').mkdir(exist_ok=True)
     P('.translation/english.json').write_text(json.dumps(texts,ensure_ascii=False),'utf8')
     sys.exit(0)
-translations=json.loads(P('zh.json').read_text('utf8'))
-alignment=json.loads(P('alignment.json').read_text('utf8'))
+translations,alignment=revise()
+figure_lines=combine('figures-2.json','figures-34.json','figures-56.json','figures-79.json','figures-appendix.json')
+ref_titles=combine('titles-0.json','titles-90.json')
+assert set(ref_titles)=={str(i) for i in range(180)}
+assert set(figure_lines)=={str(n) for tag,n,_ in out if tag=='figure'}
+repair_quote(out,plain,translations,alignment)
+merged=join_fragments(out,plain,translations,alignment)
 # 旧版翻译缓存只包含 12 个残片。整段校订及对应词组随源码保留。
 intro=next(plain(s) for tag,n,s in out if n==21 and tag=='p' and s.startswith('According to the definition'))
 translations[intro]=zh_intro=(
@@ -118,19 +124,46 @@ ref_start=next(i for i,(_,n,_) in enumerate(out) if n==208)+1
 records=citations.prepare([html.unescape(re.sub('<[^>]*>', '', s)) for _,_,s in out[ref_start:]])
 assert len(records)==180 and records[71]['name']=='Lei'
 pattern=citations.patterns(records)
+def caption(lines):
+    chunks=[]
+    columns=0
+    for line in lines:
+        cells=html.escape(line).split('｜')
+        if columns and len(cells)==1:
+            chunks.append('</table></div>')
+            columns=0
+        if len(cells)==1:
+            chunks.append(f'<p>{cells[0]}</p>')
+            continue
+        cell='td' if columns else 'th'
+        if not columns:
+            columns=len(cells)
+            chunks.append('<div class="table-scroll" tabindex="0"><table>')
+        assert len(cells)==columns
+        chunks.append('<tr>'+''.join(f'<{cell}>{c}</{cell}>' for c in cells)+'</tr>')
+    if columns:
+        chunks.append('</table></div>')
+    return '<figcaption class="zh" lang="zh-CN">'+''.join(chunks)+'</figcaption>'
+
 def render(index,tag,n,s):
+    join=''
     if index>=ref_start:
         i=index-ref_start
-        return f'<p class="ref" id="ref-{i}" data-p="{n}">{citations.bibliography(i,s,records)}</p>\n'
+        title=html.escape(ref_titles[str(i)])
+        return f'<p class="ref" id="ref-{i}" data-p="{n}"><span class="ref-zh" lang="zh-CN">{title}</span>{citations.bibliography(i,s,records)}</p>\n'
+    if tag=='figure':
+        s+=caption(figure_lines[str(n)])
     if tag!='figure' and (n<208 or tag=='h2'):
         key=plain(s)
+        if key in merged:
+            join=f' data-joined="{merged[key]}"'
         zh=translations[key]
         if not zh.strip():
             raise ValueError(key)
         s,zh=citations.annotate(s,html.escape(zh),pattern,records)
         coords=json.dumps(alignment[key],separators=(',',':'))
         s=f'<span class="en" data-pairs="{coords}">{s}</span><span class="zh" lang="zh-CN">{zh}</span>'
-    return f'<{tag} data-p="{n}">{s}</{tag}>\n'
+    return f'<{tag} data-p="{n}"{join}>{s}</{tag}>\n'
 body=''.join(render(i,*item) for i,item in enumerate(out))
 assets=args.output/'assets'
 assets.mkdir(parents=True,exist_ok=True)
