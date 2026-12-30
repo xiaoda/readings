@@ -140,9 +140,10 @@ dialog button{padding:6px 9px}
 ::highlight(word-context){background-color:#d787382d;text-decoration:underline dotted var(--red)}
 #wordTip{position:fixed;z-index:3;max-width:min(310px,90vw);padding:6px 12px;background:var(--ink);color:var(--bg);border-radius:7px;box-shadow:0 3px 13px #23180c24;pointer-events:none;line-height:1.6;overflow-wrap:anywhere}
 #wordTip.locked:before{content:'●';color:#e5924c;font-size:11px;margin-right:7px}
-#wordTip b{font:italic 16px Georgia;margin-right:10px}
 #wordTip span{font-weight:500}
-#wordTip small{opacity:.8}
+#wordTip small{display:block;font-size:13px;line-height:1.55;margin-top:3px;opacity:.92}
+#wordTip button:not([hidden]){display:block;pointer-events:auto;min-height:36px;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
+#wordTip mark{background:#ffd688;color:#381e0c;border-radius:2px;padding:0 1px}
 @media(max-width:760px){
  .dual .languages>span:first-child{display:block;font-size:0;letter-spacing:0}
  .languages .guide{display:block;margin:0 0 4px;font-size:12px}

@@ -1,6 +1,7 @@
 """在项目根目录运行 python scripts/build.py，生成阅读器。"""
 import argparse, shutil, fitz, html, pathlib, re, json, sys
 import citations
+from word_lookup import refine
 from revisions import combine, revise, repair_quote, join_fragments
 P = pathlib.Path
 parser=argparse.ArgumentParser(description=__doc__)
@@ -160,9 +161,13 @@ def render(index,tag,n,s):
         zh=translations[key]
         if not zh.strip():
             raise ValueError(key)
+        pairs,spans,hints=refine(key,zh,alignment[key],key==intro)
+        extra = f' data-phrases="{json.dumps(spans,separators=(",",":"))}"' if spans else ''
+        if hints:
+            extra += f' data-hints="{html.escape(hints)}"'
         s,zh=citations.annotate(s,html.escape(zh),pattern,records)
-        coords=json.dumps(alignment[key],separators=(',',':'))
-        s=f'<span class="en" data-pairs="{coords}">{s}</span><span class="zh" lang="zh-CN">{zh}</span>'
+        coords=json.dumps(pairs,separators=(',',':'))
+        s=f'<span class="en" data-pairs="{coords}"{extra}>{s}</span><span class="zh" lang="zh-CN">{zh}</span>'
     return f'<{tag} data-p="{n}"{join}>{s}</{tag}>\n'
 body=''.join(render(i,*item) for i,item in enumerate(out))
 assets=args.output/'assets'

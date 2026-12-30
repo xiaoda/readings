@@ -235,8 +235,6 @@ def positions(raw,zh):
  for op,a,b,c,d in seq.get_opcodes():
   if op=='equal':
    for j in range(a,b):pos[j]=(c+j-a,c+j-a+1)
-  elif op=='replace' and b-a<=6 and d-c<=7:
-   for j in range(a,b):pos[j]=(c,d)
  return pos
 
 def align(text,zh):
@@ -276,7 +274,7 @@ def align(text,zh):
     weight=sum(w for begin,end,w in att if begin<m.end() and end>m.start())
     if weight<.18 or weight<att[0][2]*.38:continue
     part=[v for v in pos[l:r] if v]
-    if not part:continue
+    if len(part)!=r-l or any(p[1]!=q[0] for p,q in zip(part,part[1:])):continue
     u,v=part[0][0],part[-1][1]
     if u<a or v>b:continue
     while u<v and zh[u] in ' 的和与对在了“”‘’（），。、':u+=1
@@ -302,7 +300,7 @@ def align(text,zh):
     v=u+4
    elif direct:
     _,u,v=min(direct)
-   elif best[0]>=.28:
+   elif best[0]>=.58:
     _,u,v=best
     for w,l,r in options:
      if w>=.4 and l<=v and r>=u and max(r,v)-min(l,u)<=8:u,v=min(l,u),max(r,v)

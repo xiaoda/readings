@@ -1,0 +1,67 @@
+"""构建后运行 python scripts/check_lookup.py，校验实际生成页的中英文坐标和典型词义。"""
+from collections import Counter
+from pathlib import Path
+import json
+import re
+
+from bs4 import BeautifulSoup
+
+
+def groups(data):
+    return zip(*[iter(data)]*4, strict=True)
+
+
+def main():
+    root = Path(__file__).resolve().parents[1]
+    page = root / 'public/books/big-tech-dream/index.html'
+    doc = BeautifulSoup(page.read_text('utf8'), 'html.parser')
+    counts = Counter()
+    examples = {
+        'stakeholders and scholars': '利益相关者',
+        'harsh, or even dangerous': '严苛',
+        'harsh labour conditions': '严苛',
+        'harsh labour control': '严苛',
+        'harsh regulations': '严厉',
+        'harsh word,': '重话',
+        'harsh words online': '尖刻',
+        'streaming into China': '涌入',
+        'deskill?': '去技能化',
+        'proliferated, raising': '日益增多',
+        'standardise, control or deskill': '标准化',
+        'measurable?': '可衡量',
+    }
+    checked = Counter()
+    for index, node in enumerate(doc.select('section .en'), 1):
+        en = node.get_text()
+        zh = node.find_next_sibling(class_='zh').get_text()
+        where = (index, en[:40])
+        assert en and zh and 'data-pairs' in node.attrs, where
+        assert not any(ord(c)>0xffff for c in en+zh), ('需转换 UTF-16 坐标', where)
+        words = {}
+        last = 0
+        hints = [item.split(':',1) for item in node.get('data-hints','').split(';') if item]
+        gloss = {int(a):meaning for a,meaning in hints}
+        assert len(hints)==len(gloss), ('重复释义',where)
+        for a,b,x,y in groups(json.loads(node['data-pairs'])):
+            first = x if x>=0 else -x-1
+            assert last<=a<b<=len(en) and 0<=first<y<=len(zh), (where,a,b,x,y)
+            assert not re.search('[a-zA-Z]',en[last:a]), ('漏词',where,en[last:a])
+            last = b
+            words[a] = b
+            counts['精确范围' if x>=0 else '释义与语境' if a in gloss else '仅语境']+=1
+            for start, translation in examples.items():
+                if en.startswith(start,a):
+                    assert x>=0 and zh[x:y]==translation, (where,start,zh[first:y])
+                    checked[start]+=1
+        assert not re.search('[a-zA-Z]',en[last:]), ('漏词',where,en[last:])
+        assert gloss.keys()<=words.keys(), where
+        for a,b,x,y in groups(json.loads(node.get('data-phrases','[]'))):
+            assert a in words and b in words.values() and 0<=x<y<=len(zh), where
+            counts['短语']+=1
+        counts['段落和标题']+=1
+    assert not examples.keys()-checked.keys(), examples.keys()-checked.keys()
+    print(dict(counts), '语义回归样例',sum(checked.values()))
+
+
+if __name__=='__main__':
+    main()
