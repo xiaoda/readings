@@ -31,18 +31,20 @@ function enableWordLookup(){
   if(!cache.has(en)){
    const zh=en.nextElementSibling
    cache.set(en,{pairs:JSON.parse(en.dataset.pairs),source:nodes(en),dest:nodes(zh),text:zh.textContent,
+    units:JSON.parse(en.dataset.units||'[]'),
     phrases:JSON.parse(en.dataset.phrases||'[]'),
     hints:new Map((en.dataset.hints||'').split(';').map(item=>item.split(':')))})
   }
-  const {pairs,source,dest,text,phrases,hints}=cache.get(en)
+  const {pairs,source,dest,text,phrases,hints,units}=cache.get(en)
   const part=source.find(t=>t.node===node)
   if(!part)return
   const index=part.start+offset
   for(let i=0;i<pairs.length;i+=4){
    const a=pairs[i],b=pairs[i+1]
-   if(index<a)break
-   if(index>b)continue
-   const left=rangeAt(source,a,b)
+   const [start,end]=units.find(([l,r])=>l<=a&&b<=r)||[a,b]
+   if(index<start)break
+   if(index>end)continue
+   const left=rangeAt(source,start,end)
    if(!left)continue
    const box=Array.from(left.getClientRects()).find(r=>e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top-3&&e.clientY<=r.bottom+3)
    if(!box)continue

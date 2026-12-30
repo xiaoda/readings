@@ -3,6 +3,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 from align import terms
+from annotations import annotations
 
 
 def entries(name):
@@ -183,6 +184,8 @@ def refine(en, zh, pairs, manual=False):
     spans = []
     hints = []
     checked = checked_words(en,zh)
+    corrections,notes,units = annotations(en,zh,rows)
+    checked.update(corrections)
     limits = sentence_ranges(en,zh,rows,words)
     def region(i):
         lo,hi,left,right = limits[i]
@@ -236,8 +239,10 @@ def refine(en, zh, pairs, manual=False):
         if x>=0 and zh[x:y] not in values:
             pivot = mid
         hit = None
-        if a in checked:
-            hit = checked[a]
+        if a in checked or a in notes:
+            hit = checked.get(a)
+            if a in notes:
+                hints.append(f'{a}:{notes[a]}')
         elif (i in matches or manual) and not (word in grammar and i not in matches and y-x>1):
             lo,hi = matches.get(i,(x,y))
             hit = locate(values,lo,lo,hi) or (lo,hi)
@@ -274,7 +279,7 @@ def refine(en, zh, pairs, manual=False):
             if zh[slice(*hit)].lower()==word and values and values[0].lower()!=word:
                 hints.append(f'{a}:{values[0]}')
         if not hit:
-            if word in grammar or direct or candidates.get(word):
+            if a not in notes and (word in grammar or direct or candidates.get(word)):
                 hints.append(f'{a}:{grammar.get(word) or (direct or candidates[word])[0]}')
             # 仅提供语境，绝不把整句冒充单词释义。
             hit = (-1,len(zh))
@@ -307,4 +312,4 @@ def refine(en, zh, pairs, manual=False):
             if comma>pos:
                 hi = comma
         result[j+2:j+4] = [-lo-1,hi]
-    return result, spans, ';'.join(dict.fromkeys(hints))
+    return result, spans, ';'.join(dict.fromkeys(hints)), sorted(set(units.values()))

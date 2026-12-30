@@ -12,7 +12,6 @@ abundant 充裕
 abuse 滥用
 abusing 滥用
 academic 学历|学术
-academically 学术
 academics 学者
 academy 学院|大学
 accelerate 加速
@@ -406,7 +405,6 @@ coalitional 联盟|联合
 coalitions 联盟
 coastal 沿海|沿海地区
 coastlines 海岸线
-code 代码
 codes 编码|代码
 coding 编码
 cognition 认知|认识
@@ -1285,7 +1283,6 @@ helmets 头盔
 help 帮助
 helped 帮助
 helping 帮助
-helps 帮助
 henan 河南
 hens 母鸡
 hesitant 犹豫
@@ -1469,7 +1466,6 @@ institutionalisation 制度化
 institutionalised 制度化
 institutions 机构|学校
 instructions 说明
-insufficient 不够|不足|不充分
 insurance 保险
 insurances 保险
 integrated 综合
@@ -1520,7 +1516,6 @@ introduces 介绍
 introductions 介绍
 invest 投资
 invested 投入|投资
-investigate 调查
 investigated 调查
 investigates 调查
 investigating 调查
@@ -1665,7 +1660,6 @@ macro-historical 宏观历史
 macro-level 宏观
 main 主要
 mainstream 主流
-maintain 保持|维护
 maintains 维持
 majored 专业
 majority 多数|占多数
@@ -1928,11 +1922,9 @@ open-market 公开市场|开市
 opening 开放|打开
 openly 公开
 openness 开放
-operate 运营
 operates 运作
 operating 操作
 operational 业务|运营|运行
-operations 运营|业务|操作|行动
 operator 运营商
 opinion 意见
 opinions 意见
@@ -1966,7 +1958,6 @@ overarching 总体
 overcome 克服
 overcoming 克服
 overemphasis 过度强调
-overlooked 被忽视|被忽略
 overlooks 忽略
 overly 过度
 overseas 海外|在海外|外国
@@ -2210,7 +2201,6 @@ prudent 审慎|谨慎
 pseudonyms 化名
 public 公开|大众
 publicise 公开
-publicly 公开
 publish 发表
 publishing 发表
 punishes 惩罚
@@ -2387,7 +2377,6 @@ require 要求|需要|需求
 requires 要求|需要
 rescue 抢救
 researcher 研究者
-researchers 研究人员
 researching 研究|学习
 resentment 不满|怨愤
 reshaped 重塑

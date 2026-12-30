@@ -7,6 +7,7 @@ above 上述|以上
 abroad 海外|国外
 absence 缺失
 abundance 丰富
+academically 学术界|学术上
 acceded 加入
 access 获取|接触|访问
 accessible 可获取
@@ -19,6 +20,8 @@ accommodation 住宿
 accompanied 伴随
 accompanying 伴随
 accordance 按照
+accountabilities 责任|问责
+accountability 责任|问责
 accumulated 积累
 accurate 准确
 accused 指责
@@ -443,6 +446,7 @@ co-doc 协作文档
 co-docs 协作文档
 co-opting 收编
 coasts 海岸|两岸
+code 代码|编程
 coercion 强制|强迫
 coercive 强制性|强制
 coffee 咖啡
@@ -1205,6 +1209,7 @@ hegemony 霸权
 held 举行|持有
 helpful 有帮助
 helpless 无助
+helps 帮助|参与
 hence 因此
 here 这里|本文
 herself 她自己
@@ -1368,6 +1373,7 @@ institution 制度|机构
 institutional 制度|机构
 instrumental 工具性
 instrumentalised 工具化
+insufficient 不足|不够
 insurmountable 难以逾越
 integral 不可或缺
 integrates 整合
@@ -1409,6 +1415,7 @@ invades 侵入
 invading 侵入
 invaluable 宝贵
 invariable 不变
+investigate 调查|考察|研究
 investigation 调查
 invitations 邀请
 invites 邀请
@@ -1486,7 +1493,7 @@ landscape 格局|景观
 lanyards 挂绳
 laolai 老赖
 laopoxiao 老破小
-largely 很大程度|主要
+largely 很大程度上|主要
 larger 更大
 last 最后|上一个|持续
 lasted 持续
@@ -1600,6 +1607,7 @@ magnitude 程度
 maicai 买菜
 maimai 脉脉
 mainly 主要
+maintain 维护|维持
 maintenance 维护
 major 主要|专业|重大
 make 使得|制作|创造
@@ -1847,7 +1855,9 @@ oneself 自己
 online-based 基于网络
 only 仅仅|只有|只是|仅
 open-plan 开放式
+operate 运营|运作|操作
 operation 运行|运营|操作
+operations 运营|运作|操作
 operators 运营商
 opposed 反对
 opposite 相反|对立
@@ -1889,6 +1899,7 @@ overextends 过度延伸
 overheating 过热
 overloaded 超负荷
 overlook 忽视
+overlooked 忽视|忽略
 overnight 一夜之间
 overqualified 大材小用
 overseeing 监督
@@ -2102,6 +2113,7 @@ progressively 逐渐|逐步
 prohibitive 高昂
 prohibitively 高得难以承受
 proletarianisation 无产阶级化
+proliferate 日益增多|激增|大量出现
 promising 有前途
 prompting 促使
 prone 容易
@@ -2120,6 +2132,7 @@ province 省份|省
 provinces 省份
 pseudonym 化名|假名
 psychological 心理
+publicly 公开|公众
 pulled 拉动
 pulls 拉动
 punch 打卡
@@ -2166,7 +2179,7 @@ reap 收获
 reassuring 安心
 receive 收到|获得
 receives 获得
-receiving 收到|接受
+receiving 收到|获得|受到
 recent 最近|近来
 reception 前台
 reclaim 夺回
@@ -2243,6 +2256,7 @@ requirement 要求|需求
 requirements 要求|需求
 rescinded 撤销
 research 研究
+researchers 研究者|研究人员|学者
 resembles 类似
 reserve 储备
 reserved 预留

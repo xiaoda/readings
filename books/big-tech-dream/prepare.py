@@ -161,8 +161,10 @@ def render(index,tag,n,s):
         zh=translations[key]
         if not zh.strip():
             raise ValueError(key)
-        pairs,spans,hints=refine(key,zh,alignment[key],key==intro)
+        pairs,spans,hints,units=refine(key,zh,alignment[key],key==intro)
         extra = f' data-phrases="{json.dumps(spans,separators=(",",":"))}"' if spans else ''
+        if units:
+            extra += f' data-units="{json.dumps(units,separators=(",",":"))}"'
         if hints:
             extra += f' data-hints="{html.escape(hints)}"'
         s,zh=citations.annotate(s,html.escape(zh),pattern,records)

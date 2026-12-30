@@ -17,6 +17,16 @@ def main():
     doc = BeautifulSoup(page.read_text('utf8'), 'html.parser')
     counts = Counter()
     examples = {
+        'proliferate (Chen': '日益增多',
+        'researchers start to investigate': '研究者',
+        'investigate platform companies': '考察',
+        'operations and accountabilities': '运作',
+        'accountabilities (Zhang': '责任',
+        'helps design, code': '参与',
+        'code, operate': '编程',
+        'operate and maintain platforms': '运营',
+        'publicly and academically': '公众',
+        'academically.': '学术界',
         'stakeholders and scholars': '利益相关者',
         'harsh, or even dangerous': '严苛',
         'harsh labour conditions': '严苛',
@@ -55,10 +65,13 @@ def main():
                     checked[start]+=1
         assert not re.search('[a-zA-Z]',en[last:]), ('漏词',where,en[last:])
         assert gloss.keys()<=words.keys(), where
+        for a,b in json.loads(node.get('data-units','[]')):
+            assert 0<=a<b<=len(en) and any(a<=k<words[k]<=b for k in words), where
         for a,b,x,y in groups(json.loads(node.get('data-phrases','[]'))):
             assert a in words and b in words.values() and 0<=x<y<=len(zh), where
             counts['短语']+=1
         counts['段落和标题']+=1
+    assert counts['仅语境']==0, '发现无词义或说明的查词位置'
     assert not examples.keys()-checked.keys(), examples.keys()-checked.keys()
     print(dict(counts), '语义回归样例',sum(checked.values()))
 
