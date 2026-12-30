@@ -1,0 +1,15 @@
+/pdf/
+/.translation/
+/index.html
+/zh.json
+/alignment.json
+/audit/*
+!/audit/verified.json
+/*.csv
+/*.png
+*.log
+*.err
+__pycache__/
+*.pyc
+.venv/
+.env*

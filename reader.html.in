@@ -1,0 +1,421 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Tech Dream · Readings</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fcfbf7;--rail:#f5f3ed;--ink:#292925;--gray:#77766e;--line:#e5e2da;--red:#b7472d;--wash:#f3e5db;--w:278px;--size:20px;--leading:1.78}
+.dark{--bg:#212321;--rail:#1c1e1c;--ink:#deddd5;--gray:#aba99e;--line:#393c37;--red:#ef9174;--wash:#43322b}
+.white{--bg:white;--rail:#f8f9fa;--line:#eee}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI','Microsoft YaHei',sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;border-radius:7px;display:inline-flex;justify-content:center;align-items:center;gap:7px}
+button:hover,.on{color:var(--red);background:var(--wash)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none}
+aside{position:fixed;inset:0 auto 0 0;width:var(--w);background:var(--rail);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:4}
+header,.brand{height:68px;display:flex;align-items:center;flex:none}
+.brand{padding:0 23px;gap:11px;font:bold 23px Georgia,serif;letter-spacing:-.5px}
+.brand svg{width:32px;height:32px;color:var(--red)}
+.tabs{display:flex;margin:10px 21px 14px;border-bottom:1px solid var(--line);gap:29px}
+.tabs button{height:42px;border-radius:0;color:var(--gray);padding:0 3px}
+.tabs .on{background:none;color:var(--red);box-shadow:0 2px var(--red);font-weight:600}
+.tabs svg{width:17px}
+nav{overflow:auto;scrollbar-width:thin;padding:0 13px;flex:1}
+nav button{width:100%;text-align:left;justify-content:start;gap:11px;min-height:43px;padding:10px 12px;line-height:1.45;margin-bottom:2px}
+nav button.on{font-weight:600}
+nav small{color:var(--gray);font:12px Georgia;text-align:center;min-width:18px}
+nav .on small{color:inherit}
+nav svg{height:16px;width:16px}
+nav .on:after{content:'';background:var(--red);height:6px;width:6px;border-radius:50%;margin-left:auto;flex:none}
+nav hr{border:none;border-top:1px solid var(--line);margin:9px 11px}
+footer{padding:20px 26px 24px;border-top:1px solid var(--line);font-size:13px;color:var(--gray)}
+#percent{float:right;color:var(--red);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--red);margin:16px 0 0;height:4px;cursor:pointer}
+header,main{margin-left:var(--w)}
+header{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);padding:0 3%;gap:9px;z-index:2}
+header button,.pop button{min-width:36px;height:36px}
+.sep{width:1px;height:19px;background:var(--line);margin:0 8px}
+#crumb{font:16px Georgia;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#crumb span{color:var(--gray);font:14px 'Segoe UI';margin-left:14px}
+#pdf{border:1px solid var(--line);padding:0 13px;font-size:13px}
+#pdf svg{width:16px}
+#type{font:21px Georgia}
+#mark.on svg{fill:currentColor}
+.hide aside,.hide #shade,[hidden]{display:none!important}
+.hide main,.hide header{margin:0}
+.reading header>*:not(#focus){display:none}
+.reading header{justify-content:flex-end;border:none;background:transparent;pointer-events:none}
+.reading #focus{pointer-events:auto;background:var(--bg);opacity:.58}
+.reading #focus:hover{opacity:1}
+article{width:min(760px,86%);margin:auto;padding:0 0 35vh;font:var(--size)/var(--leading) Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
+.hero{position:relative;isolation:isolate;margin:0 0 40px;padding:66px 0 45px;border-bottom:1px solid var(--line)}
+canvas{position:absolute;right:-3%;bottom:10px;width:45%;z-index:-1}
+.dark canvas{filter:invert(1) hue-rotate(180deg);opacity:.8}
+.label{font:600 11px 'Segoe UI',sans-serif;color:var(--red);letter-spacing:2.2px;display:flex;align-items:center;gap:12px}
+.label:before{content:'';width:29px;height:2px;background:currentColor}
+h1{font:normal clamp(38px,4.65vw,67px)/1.1 Georgia;letter-spacing:-.048em;margin:17px 0 12px}
+.sub{font:italic 26px/1.34 Georgia;color:var(--ink);opacity:.84}
+.author{font:14px 'Segoe UI',sans-serif;margin-top:30px;color:var(--gray)}
+.author b{color:var(--ink);font-weight:600}
+.author i{margin:0 10px;font-style:normal}
+h2{font:600 34px/1.25 Georgia;letter-spacing:-.025em;margin:2em 0 .66em}
+h2:first-child{margin-top:0}
+h2:before{display:block;content:'';width:32px;height:3px;background:var(--red);margin-bottom:14px}
+h3{line-height:1.4;margin-top:2em}
+p{margin:0 0 1.12em}
+h2:first-child+p:first-letter{float:left;font:3.5em/.88 Georgia;color:var(--red);margin:.06em .1em 0 0}
+blockquote{margin:1em 0;border-left:2px solid var(--red);padding-left:1em;color:var(--gray)}
+figure{margin:1em 0}img{width:100%;height:auto;cursor:zoom-in}
+.pop{position:fixed;right:4%;top:61px;z-index:5;background:var(--bg);box-shadow:0 10px 45px #24190319;border:1px solid var(--line);border-radius:13px;padding:17px;width:min(350px,92%)}
+.row{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.pop button{padding:0 10px}
+.pop input[type=search]{width:100%;border:1px solid var(--line);background:var(--rail);border-radius:6px;padding:10px}
+#results{max-height:55vh;overflow:auto}
+#results button{display:block;text-align:left;width:100%;height:auto;padding:10px;line-height:1.6}
+mark{background:#ffda8c;color:#35231a}
+#msg{position:fixed;left:50%;bottom:30px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;transform:translateX(-50%)}
+@media(max-width:1080px){:root{--w:246px}article{width:88%}.sub{font-size:22px}canvas{width:40%}}
+@media(max-width:880px){header,main{margin:0}#shade{position:fixed;inset:0;background:#1115;z-index:3}#crumb span{display:none}}
+@media(max-width:620px){header{gap:1px;height:56px}.sep,#focus,#pdf span{display:none}#pdf{padding:0;border:0}#crumb{font-size:15px;padding-left:6px}.hero{padding:38px 0 25px;margin-bottom:28px}.sub{font-size:19px}.author{font-size:12px;margin-top:90px}.author i{margin:0 4px}canvas{width:45%;bottom:37px}h2{font-size:29px}article{font-size:calc(var(--size) - 2px)}}
+.zh,.languages{display:none}
+#dual{font-size:13px;padding:0 11px;white-space:nowrap}
+.dual article{width:min(1280px,91%);font-size:calc(var(--size) - 1px)}
+.dual canvas{width:min(42%,350px);right:0}
+.dual .hero{margin-bottom:0;padding:45px 0 34px}
+.dual .languages,.dual section>:has(>.zh){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(38px,4.6vw,76px);position:relative}
+.dual .languages{font:600 12px 'Segoe UI','Microsoft YaHei',sans-serif;color:var(--gray);letter-spacing:1px;margin:23px 0 18px}
+.languages small{font-weight:400;letter-spacing:0;margin-left:9px}
+.dual .zh{display:block;font-family:'Source Han Serif SC','Songti SC','SimSun',serif;line-height:1.95;font-size:.95em;letter-spacing:.02em}
+.dual h2 .zh,.dual h3 .zh{line-height:1.45}
+.dual h2{font-size:1.55em}
+.dual h2:before{display:none}
+.dual h2>span:before{display:block;content:'';width:32px;height:3px;background:var(--red);margin-bottom:14px}
+.dual section>:has(>.zh):after{position:absolute;content:'';left:50%;top:0;bottom:0;border-left:1px solid var(--line)}
+.dual section>:has(>.zh):hover:after{border-color:var(--red)}
+.dual section>h2:first-child+p>.en:first-letter{float:left;font:3.5em/.88 Georgia;color:var(--red);margin:.06em .1em 0 0}
+.dual figure,.dual section>p:not(:has(.zh)){max-width:760px;margin-inline:auto}
+.dual blockquote{padding:0;border:0}
+.dual blockquote>span{padding-left:1em;border-left:2px solid var(--red)}
+@media(max-width:1050px){#crumb span{display:none}}
+@media(max-width:760px){
+ .dual .languages{display:block;margin:16px 0}.languages>span:first-child{display:none}
+ .dual section>:has(>.zh){display:block}
+ .dual section>:has(>.zh):after,.dual h2>.zh:before{display:none}
+ .dual .zh{margin-top:.55em}
+ .dual p .zh,.dual blockquote .zh{border-left:2px solid var(--line);padding-left:12px}
+ .dual h2 .zh,.dual h3 .zh{margin-top:.2em;font-size:.84em;color:var(--red)}
+ .dual article{width:88%;font-size:calc(var(--size) - 2px)}
+ #dual{padding:0 6px}
+}
+.cite{color:var(--red);text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.2em}
+.cite:hover,.cite:focus-visible{background:var(--wash);text-decoration-style:solid}
+.ref-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font:14px 'Segoe UI','Microsoft YaHei',sans-serif}
+.ref-links a,#backRef{background:var(--rail);border:1px solid var(--line);border-radius:7px;padding:8px 12px;color:var(--red);text-decoration:none}
+.ref-links a:hover,#backRef:hover{background:var(--wash)}
+.ref-links .readable{color:var(--bg);background:var(--red);border-color:var(--red)}
+.ref-links .readable:hover{color:var(--red)}
+.ref-note:not(:empty){display:block;font:13px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;margin-top:10px;color:var(--gray)}
+dialog{color:var(--ink);background:var(--bg);width:min(510px,92vw);border:1px solid var(--line);padding:22px 25px 26px;border-radius:16px;box-shadow:0 16px 60px #0002}
+dialog::backdrop{background:#18161150}
+dialog .ref-text{display:block;font:19px/1.6 Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere}
+dialog .row{color:var(--gray)}
+dialog button{padding:6px 9px}
+#dismiss{font:24px/1 Georgia}
+#host{display:block;color:var(--gray);margin-top:14px;overflow-wrap:anywhere}
+.ref-links button{border:1px solid var(--line);padding:8px 12px}
+#backRef{position:fixed;bottom:24px;right:4%;box-shadow:0 3px 16px #0002}
+::highlight(word-en),::highlight(word-zh){color:#381e0c;background-color:#ffd688;text-decoration:underline #b86720}
+::highlight(word-context){background-color:#d787382d;text-decoration:underline dotted var(--red)}
+#wordTip{position:fixed;z-index:3;max-width:min(310px,90vw);padding:6px 12px;background:var(--ink);color:var(--bg);border-radius:7px;box-shadow:0 3px 13px #23180c24;pointer-events:none;line-height:1.6;overflow-wrap:anywhere}
+#wordTip.locked:before{content:'●';color:#e5924c;font-size:11px;margin-right:7px}
+#wordTip b{font:italic 16px Georgia;margin-right:10px}
+#wordTip span{font-weight:500}
+#wordTip small{opacity:.8}
+@media(max-width:760px){.languages .guide{display:none}}
+article .hero{margin-bottom:0}
+#bio{margin:0 0 28px;padding:19px 0;border-bottom:1px solid var(--line);font:15px/1.85 'Microsoft YaHei',sans-serif;color:var(--ink)}
+#bio summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;line-height:1.5}
+#bio summary::-webkit-details-marker{display:none}
+#bio summary strong{font-size:14px;color:var(--red);letter-spacing:.08em}
+#bio summary small{color:var(--gray);font-size:12px}
+#bio summary:after{content:'';width:7px;height:7px;border-right:1.5px solid var(--gray);border-bottom:1.5px solid var(--gray);transform:rotate(45deg);margin:0 6px 4px auto}
+#bio[open] summary:after{transform:rotate(225deg);margin-top:6px}
+#bio p{margin:10px 0 8px;max-width:68em;font-size:calc(var(--size)*.8)}
+#bio a{color:inherit;text-decoration:underline dotted;text-underline-offset:4px}
+#bio a:hover{color:var(--red)}
+.bio-sources{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--gray)}
+.dual #bio{margin-bottom:0}
+@media(max-width:620px){#bio p{font-size:calc(var(--size)*.76)}.bio-sources{gap:5px 12px}}
+html{overflow-anchor:none}
+article{padding-bottom:48px}
+article.inChapter{padding-top:38px}
+.inChapter h2{margin-top:0}
+.inChapter h2+p:first-letter{float:none;font:inherit;color:inherit;margin:0}
+nav{position:relative;overscroll-behavior:contain}
+.chapterRow{display:flex;align-items:center;gap:2px}
+.chapterRow button:first-child{flex:1;min-width:0;padding-right:4px}
+.chapterRow .fold{flex:none;width:28px;min-height:34px;justify-content:center;padding:0;color:var(--gray)}
+.fold svg{transition:transform .15s}
+.fold[aria-expanded=true] svg{transform:rotate(90deg)}
+.subnav{margin:2px 0 9px 19px;padding-left:6px;border-left:1px solid var(--line)}
+.subnav button{font-size:13px;line-height:1.55;color:var(--gray);gap:7px;min-height:33px;align-items:baseline;padding:7px 8px}
+.subnav button.deep{padding-left:20px;font-size:12px}
+.subnav button.on,.subnav button:hover{color:var(--red)}
+.subnav button.on:after,.chapterRow button.on:after{display:none}
+.subnav small{font:12px 'Segoe UI',sans-serif;min-width:21px}
+.subnav .deep small{min-width:30px}
+.chapterRow button.parent{color:var(--red);font-weight:600}
+footer{padding:14px 22px 19px}
+.stepper,#chapterEnd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stepper button,#chapterEnd button{padding:7px 10px;border:1px solid var(--line);color:var(--ink)}
+.stepper button{width:32px;height:29px;font-size:17px}
+button:disabled{opacity:.3;cursor:default;background:none}
+#chapterEnd{border-top:1px solid var(--line);margin-top:44px;padding:24px 0;font:14px/1.55 'Segoe UI','Microsoft YaHei',sans-serif}
+#chapterEnd button{text-align:left}
+#chapterEnd #nextEnd{margin-left:auto;text-align:right;color:var(--red)}
+@media(max-width:620px){#chapterEnd button{font-size:12px}}
+</style>
+<div id="shade"></div>
+<aside>
+<div class="brand"><svg viewBox="0 0 34 34" stroke-width="2"><path d="M2 9v18q7-2 15 3 8-5 15-3V9M17 26V10Q13 5 6 5v18q7 0 11 3Zm0 0q5-3 11-3V5q-7 0-11 5" /></svg>Readings</div>
+<div class="tabs"><button id="toc" class="on" data-icon="list">目录</button><button id="saved" data-icon="bookmark">书签</button></div>
+<nav></nav>
+<footer><div class="stepper"><button id="prev" aria-label="上一章">←</button>本章进度 <span id="percent"></span><button id="next" aria-label="下一章">→</button></div><input type="range" aria-label="本章进度" id="progress" max="1000" value="0"></footer>
+</aside>
+<header>
+<button id="menu" data-icon="panel" title="切换侧栏"></button><div class="sep"></div>
+<div id="crumb">Big Tech Dream<span id="chapter"></span></div>
+<button id="dual" title="切换中文对照" aria-pressed="true">中英对照</button>
+<button id="search" data-icon="search" title="全文搜索"></button>
+<button id="mark" data-icon="bookmark" title="添加书签"></button>
+<button id="type" title="阅读设置">Aa</button>
+<button id="focus" data-icon="expand" title="专注阅读"></button><div class="sep"></div>
+<button id="pdf" data-icon="file" title="在新标签页查看当前 PDF 原页"><span>原文</span></button>
+</header>
+<div class="pop" id="settings" hidden>
+<div class="row">中英词义联动<button id="wordMode" aria-pressed="true">已开启</button></div>
+<div class="row">字号<button id="minus">A−</button><output></output><button id="plus">A+</button></div>
+<div class="row">行距<button data-line="1.5">紧凑</button><button data-line="1.78">标准</button><button data-line="2.1">宽松</button></div>
+<div class="row">主题<button data-theme="">纸张</button><button data-theme="white">纯白</button><button data-theme="dark">夜间</button></div>
+</div>
+<div class="pop" id="finder" hidden><input type="search" placeholder="搜索全文…" aria-label="搜索全文"><div id="results"></div></div>
+<main><article lang="en">
+<div class="hero">
+<canvas width="1000" height="780" aria-hidden="true"></canvas>
+<div class="label">PHD THESIS</div>
+<h1>Big Tech Dream</h1>
+<div class="sub">Tech Workers and Interns<br>in China’s Internet Industry</div>
+<div class="author"><b>HE Tianjiao</b><i>·</i>Lingnan University<i>·</i>2026</div>
+</div>
+<details id="bio" lang="zh-CN" open>
+<summary><strong>作者简介</strong><small>阅读器编注</small></summary>
+<p><b>何天骄</b>（何天驕，Tianjiao He）在香港岭南大学文化研究系攻读博士学位，师从<a href="https://www.ln.edu.hk/cultural/people/faculty/prof-pun-ngai" target="_blank" rel="noopener noreferrer">潘毅教授</a>。他在 2026 年完成的博士论文《大厂梦》追问：为什么明知工作时间长、竞争激烈，年轻人仍想进大厂？从学生到实习生，再到正式员工，他们对这份工作的期待又如何改变？</p>
+<p>为了从内部了解招聘和工作日常，何天骄在北京一家大型互联网企业做了四个月的招聘实习生。他把这段亲身经历与深度访谈、社交平台上的观察结合起来，研究实习生和正式员工如何学习、协作，又如何应对职场中的竞争与压力。</p>
+<div class="bio-sources"><a href="https://commons.ln.edu.hk/otd/277/" target="_blank" rel="noopener noreferrer">岭南大学论文库 ↗</a><a href="https://www.ln.edu.hk/cultural/news-and-events/events/research-findings-seminar-by-mr-he-tianjiao" target="_blank" rel="noopener noreferrer">文化研究系研究报告会 ↗</a><a href="#methodology" id="bioMethod">阅读第三章：研究方法 ↓</a></div>
+</details>
+<div class="languages" lang="zh-CN"><span>英文原文<small class="guide">悬停对照译词 · 点击固定</small></span><span>简体中文<small>机器翻译 · 仅供参考</small></span></div>
+<section>@@BODY@@</section>
+<div id="chapterEnd" lang="zh-CN" hidden><button id="prevEnd"></button><button id="nextEnd"></button></div>
+</article></main>
+<div id="msg" role="status" hidden></div>
+<div id="wordTip" role="status" hidden></div>
+<dialog id="citation" aria-labelledby="refHeading">
+ <div class="row"><strong id="refHeading">参考文献</strong><button id="toRef">在书目中定位 ↓</button><button id="dismiss" aria-label="关闭">×</button></div>
+ <div id="refContent"></div><small id="host"></small>
+</dialog>
+<button id="backRef" hidden>↑ 返回引用处</button>
+<script>
+// 确定性钢笔城市插图
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+function skyline(){
+ const c=$('canvas').getContext('2d')
+ let seed=84
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ const line=(x,y,a,b,alpha=.7,w=1.5)=>{
+ c.strokeStyle='rgba(62,60,53,'+alpha+')';c.lineWidth=w;c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.stroke()}
+ c.fillStyle='#cd6245';c.beginPath();c.arc(638,245,128,0,Math.PI*2);c.fill()
+ for(let i=0;i<12000;i++){
+ let x=rand()*1000,y=rand()*670
+ if(Math.hypot(x-638,y-245)<128){c.fillStyle='#fff4df55';c.fillRect(x,y,2,2)}
+ }
+ for(let i=0;i<55;i++){
+ let x=rand()*800,y=220+rand()*280
+ line(x,y,x+rand()*210,y,.19,1)
+ }
+ function tower(x,w,h,alpha,spire=false){
+ let y=640-h,a=x+w*.65
+ c.fillStyle='#faf8f1';c.fillRect(x,y,w,h)
+ for(let i=x;i<=x+w;i+=3)line(i,y,i+rand()*1.5,645,alpha*(i>a?.88:rand()*.44),1+rand())
+ for(let j=y;j<640;j+=7+Math.floor(rand()*3)){
+ line(x,j,a,j,alpha*rand());line(a,j,x+w,j,alpha,.9)
+ }
+ for(let i of [x,a,x+w])line(i,y-2,i,650,alpha,2.2)
+ line(x,y,x+w,y,alpha,2)
+ if(spire){
+ tower(x+w*.14,w*.72,h+33,alpha)
+ tower(x+w*.3,w*.4,h+58,alpha)
+ line(x+w*.5,y-58,x+w*.5,y-125,alpha,3)
+ }}
+ for(let layer=0;layer<3;layer++){
+ for(let x=0;x<990;){
+ let w=18+rand()*50,h=(60+rand()*240)*(1-layer*.26)*Math.min(1,x/390)
+ tower(x,w,h,.25+layer*.25);x+=w+rand()*14
+ }
+ if(!layer){
+ tower(401,66,300,.65,true);tower(702,90,402,.92,true);tower(812,46,325,.76);tower(565,70,242,.75)
+ }}
+ for(let i=0;i<320;i++){
+ let x=rand()*950,y=632+rand()*95;line(x,y,x+rand()*160,y,rand()*.45)
+ }
+ for(let [x,y,s] of [[317,251,15],[373,215,20],[398,270,10],[272,289,9],[855,170,13],[895,146,9]]){
+ line(x-s,y-s*.45,x,y,.92,3);line(x,y,x+s*.86,y-s*.65,.92,3)}
+ c.globalCompositeOperation='destination-in'
+ for(let [x,y,stops] of [[1000,0,[[0,0],[.31,.9],[.78,1],[1,0]]],[0,780,[[0,1],[.72,1],[.95,0],[1,0]]]]){
+ let g=c.createLinearGradient(0,0,x,y)
+ for(let [s,a] of stops)g.addColorStop(s,'rgba(0,0,0,'+a+')')
+ c.fillStyle=g;c.fillRect(0,0,1000,780)}
+}
+skyline()
+const paths={
+ list:'M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5',
+ bookmark:'M6 21V4q0-1 1-1h10q1 0 1 1v17l-6-4z',
+ panel:'M4 4h16q1 0 1 1v14q0 1-1 1H4q-1 0-1-1V5q0-1 1-1ZM9 4v16',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+ expand:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',
+ file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h5',
+ book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'
+}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
+all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
+const root=document.documentElement, nav=$('nav'), mobile=matchMedia('(max-width:880px)')
+const titles=['Abstract','Acknowledgements','Introduction','Literature Review','Methodology','History and Culture','Worker-Generated Content','Horse-Racing Competition','Wheels of the Vehicle','The Dashed Big Tech Dream','Conclusions','Appendix','Bibliography']
+const heads=all('h2'),blocks=all('section>*'),pages=all('[data-p]'),key='big-tech-dream-v1'
+heads[4].id='methodology'
+$('#bioMethod').onclick=e=>{e.preventDefault();jump(heads[4])}
+let state={size:20,line:1.78,theme:'',marks:[],pos:0,dual:true,words:true}
+try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+@@CHAPTERS@@
+function layout(){
+ $('#wordMode').textContent=state.words?'已开启':'已关闭'
+ $('#wordMode').classList.toggle('on',state.words)
+ $('#wordMode').setAttribute('aria-pressed',state.words)
+ $('.guide').hidden=!state.words
+ document.body.classList.toggle('dual',state.dual)
+ $('#dual').classList.toggle('on',state.dual)
+ $('#dual').setAttribute('aria-pressed',state.dual)
+ $('#dual').title=state.dual?'关闭中文对照':'开启中文对照'
+ root.className=state.theme;root.style.setProperty('--size',state.size+'px');root.style.setProperty('--leading',state.line)
+ $('output').textContent=state.size+' px'
+ all('[data-theme]').forEach(b=>b.classList.toggle('on',b.dataset.theme===state.theme))
+ all('[data-line]').forEach(b=>b.classList.toggle('on',+b.dataset.line===state.line))
+}
+function reflow(fn){
+ let el=blocks[here],top=el.getBoundingClientRect().top
+ fn();layout();save()
+ if(scrollY>0)scrollBy(0,el.getBoundingClientRect().top-top)
+ update()
+}
+$('#menu').onclick=$('#shade').onclick=()=>{reflow(()=>document.body.classList.toggle('hide'));if(!marks)reveal(navButtons.get(highlighted))}
+let wasHidden=false
+$('#focus').onclick=()=>reflow(()=>{
+ let active=document.body.classList.toggle('reading')
+ if(active)wasHidden=document.body.classList.contains('hide')
+ document.body.classList.toggle('hide',active||wasHidden)
+ $('#focus').title=active?'退出专注阅读 (Esc)':'专注阅读'
+})
+$('#toc').onclick=()=>directory();$('#saved').onclick=()=>directory(true)
+$('#progress').oninput=e=>scrollTo(0,max()*e.target.value/1000)
+$('#mark').onclick=()=>{
+ let i=state.marks.indexOf(here)
+ if(i<0)state.marks.unshift(here);else state.marks.splice(i,1)
+ save();directory(marks)
+ $('#msg').hidden=false;$('#msg').textContent=i<0?'已添加书签':'已移除书签'
+ clearTimeout(timer);timer=setTimeout(()=>$('#msg').hidden=true,1500)
+}
+$('#dual').onclick=()=>reflow(()=>state.dual=!state.dual)
+$('#wordMode').onclick=()=>{state.words=!state.words;layout();save()}
+$('#minus').onclick=()=>reflow(()=>state.size=Math.max(16,state.size-1))
+$('#plus').onclick=()=>reflow(()=>state.size=Math.min(32,state.size+1))
+all('[data-theme]').forEach(b=>b.onclick=()=>reflow(()=>state.theme=b.dataset.theme))
+all('[data-line]').forEach(b=>b.onclick=()=>reflow(()=>state.line=+b.dataset.line))
+function closePop(){all('.pop').forEach(p=>p.hidden=true)}
+for(let [id,panel] of [['#type','#settings'],['#search','#finder']]){
+ $(id).onclick=()=>{
+ let show=$(panel).hidden;closePop();$(panel).hidden=!show
+ if(show&&id==='#search')$('#finder input').focus()
+ }}
+document.addEventListener('click',e=>{if(!e.target.closest('.pop,#type,#search'))closePop()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(document.body.classList.contains('reading'))$('#focus').click();if(mobile.matches)document.body.classList.add('hide')}})
+const results=$('#results')
+$('#finder input').oninput=e=>{
+ let q=e.target.value.trim().toLowerCase();results.replaceChildren()
+ if(!q)return
+ for(let el of blocks){
+ let s=(el.querySelector('.en')||el).textContent.trim(),i=s.toLowerCase().indexOf(q)
+ if(i<0&&state.dual){s=el.querySelector('.zh')?.textContent||'';i=s.toLowerCase().indexOf(q)}
+ if(i<0)continue
+ let b=document.createElement('button'),m=document.createElement('mark')
+ m.textContent=s.slice(i,i+q.length)
+ b.append(s.slice(Math.max(i-32,0),i),m,s.slice(i+q.length,i+q.length+45))
+ b.onclick=()=>{jump(el);el.animate([{background:'var(--wash)'},{background:'transparent'}],2500)}
+ results.append(b)
+ }
+ if(!results.childElementCount)results.textContent='未找到匹配段落'
+}
+const citation=$('#citation'),backRef=$('#backRef')
+let originLink
+$('section').addEventListener('click',e=>{
+ const link=e.target.closest('.cite')
+ if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ const ref=$('#ref-'+link.dataset.ref)
+ originLink=link
+ $('#refContent').replaceChildren(...Array.from(ref.children,node=>node.cloneNode(true)))
+ const copy=document.createElement('button')
+ copy.textContent='复制检索词'
+ copy.onclick=async()=>{
+   const query=new URL(ref.querySelector('a:last-of-type').href).searchParams.get('q')
+   try{
+     await navigator.clipboard.writeText(query)
+     copy.textContent='已复制'
+   }catch{
+     const field=document.createElement('input')
+     field.readOnly=true;field.value=query;field.setAttribute('aria-label','检索词')
+     copy.replaceWith(field);field.select()
+   }
+ }
+ $('#refContent .ref-links').append(copy)
+ $('#host').textContent=ref.querySelectorAll('a').length===1?'':'首选站点：'+link.hostname
+ $('#toRef').onclick=()=>{
+   citation.close()
+   jump(ref)
+   ref.animate([{background:'var(--wash)'},{background:'transparent'}],2500)
+   backRef.hidden=false
+ }
+ citation.showModal()
+})
+$('#dismiss').onclick=()=>citation.close()
+citation.onclick=e=>{
+ const rect=citation.getBoundingClientRect()
+ if(e.target===citation&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))citation.close()
+}
+backRef.onclick=()=>{
+ backRef.hidden=true
+ const row=originLink.closest('section > *')
+ jump(row)
+ const target=originLink.getClientRects().length?originLink:row.querySelector('.en .cite[data-ref="'+originLink.dataset.ref+'"]')
+ target.scrollIntoView({block:'center'})
+ target.focus({preventScroll:true})
+}
+let url
+function original(n){
+ if(!url)url=URL.createObjectURL(new Blob([Uint8Array.from(atob('@@PDF@@'),c=>c.charCodeAt(0))],{type:'application/pdf'}))
+ window.open(url+'#page='+n,'_blank','noopener')
+}
+$('#pdf').onclick=()=>original(chapters[active].pages[locate(chapters[active].pages)].dataset.p)
+all('figure').forEach(f=>f.onclick=()=>original(f.dataset.p))
+document.body.classList.toggle('hide',mobile.matches)
+resume()
+addEventListener('scroll',()=>{update();remember()},{passive:true})
+addEventListener('resize',update)
+mobile.addEventListener('change',()=>{if(document.body.classList.contains('reading'))$('#focus').click();document.body.classList.toggle('hide',mobile.matches)})
+@@LOOKUP@@
+</script></html>
