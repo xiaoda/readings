@@ -1,9 +1,9 @@
 """用已安装的本地翻译模型导出本文的英中词级注意力，供 align.py 离线使用。"""
 import sys,json,re,time
 from pathlib import Path
-sys.path.insert(0,'.translation/lib')
+sys.path.insert(0,'../../.translation/lib')
 import sentencepiece,ctranslate2,pysbd
-p=Path('.translation/translate-en_zh-1_9')
+p=Path('../../.translation/translate-en_zh-1_9')
 sp=sentencepiece.SentencePieceProcessor(model_file=str(p/'sentencepiece.model'))
 model=ctranslate2.Translator(str(p/'model'),compute_type='int8',inter_threads=4,intra_threads=2)
 seg=pysbd.Segmenter(language='en',clean=False)

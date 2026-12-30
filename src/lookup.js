@@ -21,7 +21,7 @@ function enableWordLookup(){
  }
  function findWord(e){
   if(!state.words||!state.dual||e.target.closest('a')||!getSelection().isCollapsed)return
-  const en=e.target.closest('.en')
+  const en=e.target.closest('.en[data-pairs]')
   if(!en)return
   const pos=document.caretPositionFromPoint?.(e.clientX,e.clientY)
   const caret=pos||document.caretRangeFromPoint?.(e.clientX,e.clientY)

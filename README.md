@@ -1,51 +1,82 @@
 # Readings
 
-为岭南大学博士论文 *Big Tech Dream* 定制的单页阅读器，支持双语排版、词义联动、分章阅读、全文搜索、书签和文献导航。页码、图表裁剪和书目匹配针对这份 223 页的 PDF，不适用于任意 PDF。
+中英对照阅读书目。首页是 `public/index.html`，每篇作品有独立的阅读地址、资源、书签和阅读进度。本地和 Web 使用同一份静态文件，不再生成单文件副本。
 
-## 本地构建
+## 阅读与部署
 
-在线版产物已纳入 Git，可直接运行 `python preview.py --online`。如需重新构建，请在项目根目录使用 Python 3.12。仓库不包含翻译模型、独立的翻译与对齐数据或离线版 HTML。
+- 本地预览：在项目根目录运行 `python preview.py`，打开输出的 127.0.0.1 地址。已提交的页面无需重新构建。
+- 离线阅读：复制整个 `public/`，用浏览器打开其中的 `index.html`。不要只复制单个 HTML。浏览器对本地文件的存储支持不一，建议日常使用固定的站点地址。
+- Vercel：项目根目录为仓库根目录，框架 Other，使用 `vercel.json` 中的 `public` 输出目录，不在云端安装依赖或构建。提交源码时一起提交更新后的 `public/`。发布前检查全文及 PDF 的使用权限；仓库公开时，站点访问保护不能阻止从仓库下载。
+- 进度按浏览器、站点和作品标识分别保存。更换域名、端口、设备或从本地文件切换到网站不会自动同步。
 
-1. 从[岭南大学论文库](https://commons.ln.edu.hk/otd/277/)获取 PDF，保存为 `pdf/Big tech dream.pdf`。
-2. 安装依赖：`python -m pip install -r requirements.txt`。
-3. 下载 [Argos 英译中模型 1.9](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel)，按 ZIP 解压到 `.translation/`，确认有 `.translation/translate-en_zh-1_9/model/model.bin` 和同级模型目录下的 `sentencepiece.model`。
-4. 依次执行：
+## 目录与构建
 
-```sh
-python scripts/build.py --extract
-python scripts/translate.py
-python scripts/align.py
-python scripts/build.py
+```text
+books/<slug>/               每篇作品的元数据、正文或专用解析脚本
+src/                        共用书目模板、阅读器、导航、查词
+scripts/build.py            构建入口
+public/index.html           自动生成的书目首页
+public/books/<slug>/
+  index.html                阅读页
+  assets/                   该作品的 PDF 和图片（可选）
 ```
 
-翻译在本机完成。可在运行对齐前人工校订 `zh.json` 的译文值，保留英文键及顺序。为保护校订成果，已有译文时不会重新生成。只修改界面时仅需重新运行最后一步。
+在项目根目录执行（Python 3.12）：
 
-## 两种输出
+```sh
+python scripts/build.py --catalog       # 仅更新书目，复用已生成的阅读页
+python scripts/build.py big-tech-dream  # 只重建一篇，同时更新书目
+python scripts/build.py                 # 重建所有作品，需要对应的本地材料
+```
 
-默认同时生成两版，也可单独构建。以下命令都从项目根目录执行：
+不要直接修改生成的 HTML。删除作品时同步移除对应的源码和发布目录，再更新书目；构建器不会自动删除其他目录。
 
-| 版本 | 单独构建 | 产物 | 本机预览 |
-| --- | --- | --- | --- |
-| 离线 | `python scripts/build.py --offline` | `index.html`，内嵌图表及 PDF，可直接打开 | `python preview.py` |
-| 在线 | `python scripts/build.py --online` | `public/index.html` 和 `public/assets/`，图表和 PDF 按需加载 | `python preview.py --online` |
+## 增加一篇双语文章
 
-预览只监听本机，打开终端打印的地址。在线版须保留整个目录结构。书签、设置和阅读位置保存在当前浏览器中，不会跨设备或域名同步。
+例如新建 `books/my-essay/`，标识仅使用小写英文字母、数字和单连字符，发布后保持不变。
 
-## 使用 Vercel 个人部署
+`book.json`：
 
-两版都包含全文。`public/` 包含论文 PDF、译文和图表。仅在有权托管时部署。个人使用请使用私有仓库，Vercel 访问保护不会限制 GitHub 上的文件下载，禁止搜索引擎收录也不等于访问控制。
+```json
+{
+  "title": "My Essay",
+  "author": "Author",
+  "publisher": "Journal",
+  "year": "2026",
+  "category": "Essay",
+  "chapters": ["Introduction"]
+}
+```
 
-1. 在 Vercel 准备一个独立项目，选择 Other，根目录为项目根目录。先配置[部署保护](https://vercel.com/docs/deployment-protection)，确认覆盖预览和生产域名（All Deployments）。如果无法保护目标地址，请先保持本地使用。
-2. 可关联包含 `public/` 的私有 Git 仓库自动部署。源码变更后，先在本地重建在线版，将更新后的 `public/` 一同提交并推送。若改用手动部署，安装 Vercel CLI 并登录，运行 `vercel link` 关联上述项目，再执行以下步骤。
-3. 运行 `python scripts/build.py --online` 并预览。检查 `public/` 仅包含本次生成的首页、图表和 PDF。
-4. 在项目根目录运行 `vercel deploy` 创建预览。用未登录窗口确认首页和 `/assets/original.pdf` 都受到保护，登录后验证阅读、图表及 PDF。确认后如需上线，再运行 `vercel deploy --prod` 并复查生产地址的保护。
+`body.html` 是可信的正文片段，不包含外层 section：
 
-`vercel.json` 跳过云端依赖安装和构建，只发布 `public/`。[.vercelignore](https://vercel.com/docs/deployments/vercel-ignore) 限制 CLI 上传范围。更新时重新在本地构建、预览和部署。
+```html
+<h2><span class="en">Introduction</span><span class="zh">引言</span></h2>
+<p><span class="en">The first paragraph.</span><span class="zh">第一段。</span></p>
+```
 
-## 项目结构
+执行 `python scripts/build.py my-essay`。首页自动收录，不必修改其他作品。每章以 h2 开头，顺序与 chapters 对应；可用 h3 添加以 1.1 等编号开头的小节。可选字段包括 subtitle、pages、firstNumbered 和 lastNumbered（编号章节的首尾下标，从 0 起）。可按需提供 bio.html（含 id="bio" 的 details）、custom.js 和词义对齐数据（英文 span 的 data-pairs）。
 
-- `src/`：两版共用的界面模板、章节导航和词义联动。
-- `scripts/`：构建、翻译、词义对齐、引用匹配及维护脚本。
-- `audit/verified.json`：引用来源配置。核验结果是历史快照，不保证外部链接持续可用。`scripts/audit_report.py` 依赖未发布的本地核验记录，正常构建不需运行。
+复杂作品可用专属 `prepare.py` 替代 body.html。构建器在该作品目录运行脚本，传入 `--output` 和阅读页输出目录，读取标准输出的 UTF-8 正文片段。诊断信息请写到标准错误。需要原文按钮时，在元数据中设置 `"pdf": true`，脚本输出 assets/original.pdf，并在段落上标注 data-p 页码。只运行可信的作品脚本。
+
+## 重新生成 Big Tech Dream
+
+这篇论文的页码、表格裁剪、翻译和引文匹配均为专用规则，不适用于任意 PDF。仓库已有可阅读的页面；只有重新构建才需要准备本地材料。
+
+1. 在根目录安装依赖：`python -m pip install -r requirements.txt`。
+2. 从[岭南大学论文库](https://commons.ln.edu.hk/otd/277/)获取有权使用的 PDF，保存为 `books/big-tech-dream/pdf/Big tech dream.pdf`。
+3. 下载 [Argos 英译中模型 1.9](https://argos-net.com/v1/translate-en_zh-1_9.argosmodel)，按 ZIP 解压到根目录的 `.translation/`，确认存在 `.translation/translate-en_zh-1_9/model/model.bin` 和模型目录下的 sentencepiece.model。
+4. 按顺序运行：
+
+```sh
+cd books/big-tech-dream
+python prepare.py --extract
+python translate.py
+python align.py
+cd ../..
+python scripts/build.py big-tech-dream
+```
+
+已有 zh.json 和 alignment.json 时，调整界面只需最后一步。校订译文时保留英文键及顺序，已有译文不会自动覆盖。引用核验结果是历史快照，不保证外部链接持续可用。audit_report.py 依赖未发布的本地核验记录，正常构建无需运行。
 
 翻译模型使用 Argos 打包的 OPUS-MT（Jörg Tiedemann、Santhosh Thottingal，原模型 CC BY 4.0）。机器翻译和词义对齐仅供参考。

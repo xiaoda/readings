@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书目 · Readings</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fcfbf7;color:#292925;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:1010px;width:89%;margin:auto}
+header,.heading,.kind,.action,.brand{display:flex;align-items:center}
+header,.heading{justify-content:space-between}
+header{height:85px;border-bottom:1px solid #dedbd2}
+.brand{font:bold 25px Georgia;gap:12px}
+.brand svg{width:34px;color:#b7472d}
+small,.kind,.cover span{font:600 11px/1.6 "Segoe UI",sans-serif;letter-spacing:1.7px;color:#b7472d;text-transform:uppercase}
+header small{color:#757367;letter-spacing:2px}
+.heading{margin:73px 0 19px;align-items:baseline}
+h1{font:600 34px/1.3 "Songti SC",SimSun,serif;margin:0;letter-spacing:.06em}
+h1 em{font:italic 23px Georgia;color:#878276;letter-spacing:0;margin-left:12px}
+.count,.author,.kind span{color:#736f65;font-size:14px}
+ul{padding:0;list-style:none;margin:0 0 60px;border-top:2px solid #33332e}
+li{border-bottom:1px solid #d9d5c9}
+a{display:flex;align-items:center;gap:clamp(28px,5vw,60px);padding:38px 12px 40px;color:inherit;text-decoration:none}
+.cover{flex:none;position:relative;width:152px;aspect-ratio: .72;background:linear-gradient(90deg,#0002,transparent 3%,#fff5 4%,#0001 5%,transparent 7%),#eae0c7;box-shadow:1px 2px 2px #24190335,3px 7px 15px #321d071c;padding:11px 12px 0 18px;overflow:hidden}
+.cover strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font:normal 30px/.99 Georgia;letter-spacing:-1px;margin-top:12px}
+.info{min-width:0;overflow-wrap:anywhere}
+.cover span{font-size:9px}
+.cover svg{width:100%;position:absolute;bottom:0;left:0}
+.kind{gap:15px}
+.kind span{letter-spacing:0;font-weight:400;font-size:13px}
+h2{margin:11px 0 7px;font:normal clamp(28px,4vw,44px)/1.08 Georgia;letter-spacing:-.035em}
+.sub{font:italic 20px/1.35 Georgia;color:#625f56}
+.author{margin-top:20px}
+.action{margin-left:auto;gap:12px;font-size:14px;white-space:nowrap;color:#af4027}
+i{font:24px Georgia}
+a:hover h2{color:#af4027}
+a:focus-visible{outline:2px solid #b7472d}
+@media(max-width:680px){
+ header{height:68px}.brand{font-size:22px}.heading{margin:41px 0 15px}h1{font-size:28px}h1 em{font-size:19px}
+ a{display:grid;grid-template-columns:28% 1fr;gap:10px 17px;padding:25px 0;align-items:start}
+ .cover{width:100%;padding:4% 8% 0 11%}.cover strong{font-size:5vw;margin-top:6px}.cover span{font-size:8px}
+ .kind{gap:8px;flex-wrap:wrap;font-size:10px;letter-spacing:1px}.kind span{font-size:11px}
+ h2{font-size:clamp(23px,6.8vw,32px);margin:8px 0}.sub{font-size:16px}.author{margin-top:12px;font-size:12px}
+ .action{grid-column:2;margin:0;font-size:13px}header small{font-size:10px}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <pattern id="windows" width="5" height="6" patternUnits="userSpaceOnUse"><rect width="5" height="6" fill="#343830"/><path stroke="#d9c9a7" stroke-width="1.6" d="M2 1v3"/></pattern>
+ <symbol id="city" viewBox="0 0 160 115">
+ <circle cx="102" cy="46" r="39" fill="#c45332"/>
+ <path fill="#9a9078" d="M0 115V80h17V59h9v11h8V54h24v19h17V42h20v40h27V65h14V31h9v17h15v67"/>
+ <path fill="url(#windows)" d="M0 115V92h14V75h20v19h10V42h5V31h8v11h5v42h22V59h11v31h10V35h3V23h9v12h3v48h10V68h18v8h12v39"/>
+ <path fill="#282e28" d="M0 115V99h22v-8h16v14h19V93h11V72h12v32h12V89h21v9h21V87h26v28"/>
+ <path stroke="#343830" d="M53 32V16m59 11V6"/>
+ </symbol>
+</defs></svg>
+<main>
+<header><div class="brand"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9v18q7-2 15 3 8-5 15-3V9M17 26V10Q13 5 6 5v18q7 0 11 3Zm0 0q5-3 11-3V5q-7 0-11 5"/></svg>Readings</div><small>中英对照</small></header>
+<div class="heading"><h1>书目 <em>Library</em></h1><span class="count">共 @@COUNT@@ 篇</span></div>
+<ul>@@ENTRIES@@</ul>
+</main>
+<script>
+addEventListener('pageshow',()=>{
+for(const link of document.querySelectorAll('[data-book]')){
+ try{
+  const point=JSON.parse(localStorage.getItem(link.dataset.book+'-v1'))?.reading
+  link.querySelector('.action span').textContent=point&&(point.chapter||point.ratio)?'继续阅读':'开始阅读'
+ }catch{}
+}
+})
+</script>
+</html>

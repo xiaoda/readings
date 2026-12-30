@@ -1,0 +1,10 @@
+<li><a href="books/@@SLUG@@/index.html" data-book="@@SLUG@@">
+ <div class="cover" aria-hidden="true"><span>R. &nbsp; / &nbsp; @@NUMBER@@</span><strong>@@TITLE@@</strong><svg viewBox="0 0 160 115"><use href="#city"/></svg></div>
+ <div class="info">
+  <div class="kind">@@CATEGORY@@<span>@@YEAR@@@@PAGES@@</span></div>
+  <h2 lang="en">@@TITLE@@</h2>
+  <div class="sub" lang="en">@@SUBTITLE@@</div>
+  <div class="author">@@AUTHOR@@ &nbsp;·&nbsp; @@PUBLISHER@@</div>
+ </div>
+ <div class="action"><span>开始阅读</span> <i>→</i></div>
+</a></li>

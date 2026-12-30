@@ -8,7 +8,7 @@ def save(name,data):
 def read(name):
  return json.loads((P/name).read_text('utf8'))
 if not (P/'refs.json').exists():
- soup=BeautifulSoup(Path('index.html').read_text('utf8'),'html.parser')
+ soup=BeautifulSoup(Path('../../public/books/big-tech-dream/index.html').read_text('utf8'),'html.parser')
  refs={}
  for i,r in enumerate(soup.select('.ref')):
   a=r.select('a')

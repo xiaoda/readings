@@ -1,20 +1,5 @@
 // 每次仅让一章参与页面布局。目录、全文搜索和书签仍使用全书的稳定段落索引。
 history.scrollRestoration='manual'
-// 7.6 的英文标题在 PDF 中折为两行。合并残行，并迁移旧版按段落编号保存的书签。
-const tailIndex=blocks.findIndex((row,i)=>row.querySelector('.en')?.textContent==='big techs'&&blocks[i-1]?.textContent.startsWith('7.6 '))
-if(tailIndex>0){
- const heading=blocks[tailIndex-1],en=heading.querySelector('.en')
- const start=en.textContent.length+1,zh=heading.querySelector('.zh').textContent.indexOf('大厂')
- en.append(' big techs')
- en.dataset.pairs=JSON.stringify([...JSON.parse(en.dataset.pairs),start,start+3,zh,zh+2,start+4,start+9,zh,zh+2])
- blocks.splice(tailIndex,1)[0].remove()
- if(!state.merged76){
-  const migrate=i=>i>=tailIndex?i-1:i
-  state.marks=[...new Set(state.marks.map(migrate))]
-  if(state.reading)state.reading.block=migrate(state.reading.block)
-  state.merged76=true
- }
-}
 const chapters=heads.map((head,i)=>({
  head, rows:blocks.slice(blocks.indexOf(head),heads[i+1]?blocks.indexOf(heads[i+1]):undefined),
  parts:[],pages:[]
@@ -29,7 +14,7 @@ chapters.forEach((ch,i)=>{
 })
 const bio=$('#bio')
 const bioTitle='About the Author'
-owner.set(bio,0)
+if(bio)owner.set(bio,0)
 let active=-1,here=0,marks=false,timer,highlighted=null
 const navButtons=new Map(),folds=new Map()
 const max=()=>Math.max(0,root.scrollHeight-innerHeight)
@@ -44,7 +29,7 @@ function expand(i,open){
  if(!pair)return
  pair.group.hidden=!open
  pair.toggle.setAttribute('aria-expanded',String(open))
- pair.toggle.title=(open?'收起':'展开')+'第 '+(i-1)+' 章目录'
+ pair.toggle.title=(open?'收起':'展开')+titles[i]+' 目录'
 }
 function activate(i){
  if(i===active)return
@@ -57,9 +42,9 @@ function activate(i){
  active=i
  expand(i,true)
  highlighted=null
- for(const el of [$('.hero'),bio,$('.languages')])el.hidden=i!==0
+ for(const el of [$('.hero'),bio,$('.languages')])if(el)el.hidden=i!==0
  $('article').classList.toggle('inChapter',i!==0)
- $('#chapterEnd').hidden=false
+ $('#chapterEnd').hidden=chapters.length===1
  for(const [name,step] of [['prev',-1],['next',1]]){
   const title=titles[i+step],btn=$('#'+name),end=$('#'+name+'End')
   btn.disabled=end.hidden=!title
@@ -123,12 +108,12 @@ function directory(saved=false){
    if(el)item(nav,el,icon('bookmark'),el.textContent.trim().slice(0,55)||'PDF 第 '+el.dataset.p+' 页')
   }
  }else{
-  item(nav,bio,icon('book'),bioTitle).onclick=()=>{bio.open=true;jump(bio)}
+  if(bio)item(nav,bio,icon('book'),bioTitle).onclick=()=>{bio.open=true;jump(bio)}
   chapters.forEach(({head,parts},i)=>{
-   if([2,11].includes(i))nav.append(document.createElement('hr'))
+   if([firstNumbered,lastNumbered+1].includes(i))nav.append(document.createElement('hr'))
    const row=document.createElement('div')
    row.className='chapterRow';nav.append(row)
-   item(row,head,parts.length?String(i-1).padStart(2,'0'):icon(i===12?'book':'file'),titles[i])
+   item(row,head,i>=firstNumbered&&i<=lastNumbered?String(i-firstNumbered+1).padStart(2,'0'):icon(i===chapters.length-1?'book':'file'),titles[i])
    if(!parts.length)return
    const toggle=document.createElement('button'),group=document.createElement('div')
    toggle.className='fold'
@@ -153,14 +138,14 @@ function update(){
  const {head,parts,rows}=chapters[active]
  here=blockID.get(rows[locate(rows)])
  const part=parts.length&&parts[0].getBoundingClientRect().top<=105?parts[locate(parts)]:null
- const focus=active===0&&head.getBoundingClientRect().top>105?bio:part||head
+ const focus=bio&&active===0&&head.getBoundingClientRect().top>105?bio:part||head
  if(highlighted!==focus){
   highlighted=focus
   const number=part?' · '+part.querySelector('.en').textContent.split(' ')[0]:''
   $('#chapter').textContent=' /　'+(focus===bio?bioTitle:titles[active]+number)
-  const numbered=active>=2&&active<=10
+  const numbered=active>=firstNumbered&&active<=lastNumbered
   $('#compactTitle').classList.toggle('numbered',numbered)
-  $('#compactTitle').textContent=part?number.slice(3):numbered?'Ch. '+(active-1):focus===bio?'Readings':titles[active]
+  $('#compactTitle').textContent=part?number.slice(3):numbered?'Ch. '+(active-firstNumbered+1):focus===bio?'Readings':titles[active]
   $('#compactTitle').title=$('#chapter').textContent.slice(3)
   if(!marks){
    for(const [el,b] of navButtons){

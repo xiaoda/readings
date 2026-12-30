@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Big Tech Dream · Readings</title>
+<title>@@TITLE@@ · Readings</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#fcfbf7;--rail:#f5f3ed;--ink:#292925;--gray:#77766e;--line:#e5e2da;--red:#b7472d;--wash:#f3e5db;--w:278px;--size:20px;--leading:1.78}
@@ -237,27 +237,31 @@ dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
  #progress{min-width:0;flex:1}
  .pop{top:49px;max-height:calc(var(--visible,100dvh) - 56px);padding:8px 12px}
 }
+.tabs{gap:18px}
+.home{display:inline-flex;align-items:center;margin-left:auto;color:var(--gray);text-decoration:none;white-space:nowrap;min-height:44px}
+.home:hover{color:var(--red)}
+@media(max-height:480px) and (max-width:1080px){.tabs{padding-right:40px;gap:10px;margin-inline:12px}}
 </style>
 <div id="shade"></div>
 <aside id="sidebar" aria-label="阅读导航">
 <div class="brand"><svg viewBox="0 0 34 34" stroke-width="2"><path d="M2 9v18q7-2 15 3 8-5 15-3V9M17 26V10Q13 5 6 5v18q7 0 11 3Zm0 0q5-3 11-3V5q-7 0-11 5" /></svg>Readings<button id="closeNav" aria-label="关闭目录">×</button></div>
-<div class="tabs"><button id="toc" class="on" data-icon="list">目录</button><button id="saved" data-icon="bookmark">书签</button></div>
+<div class="tabs"><button id="toc" class="on" data-icon="list">目录</button><button id="saved" data-icon="bookmark">书签</button><a class="home" href="../../index.html">← 书目</a></div>
 <nav aria-label="章节和书签"></nav>
 <footer><div class="stepper"><button id="prev" aria-label="上一章">←</button>本章进度 <span id="percent"></span><button id="next" aria-label="下一章">→</button></div><input type="range" aria-label="本章进度" id="progress" max="1000" value="0"></footer>
 </aside>
 <header>
 <button id="menu" data-icon="panel" title="切换侧栏" aria-controls="sidebar"></button><div class="sep"></div>
 <div id="compactTitle"></div>
-<div id="crumb">Big Tech Dream<span id="chapter"></span></div>
+<div id="crumb">@@TITLE@@<span id="chapter"></span></div>
 <button id="dual" title="切换中文对照" aria-pressed="true">中英对照</button>
 <button id="search" data-icon="search" title="全文搜索"></button>
 <button id="mark" data-icon="bookmark" title="添加书签"></button>
 <button id="type" title="阅读设置">Aa</button>
 <button id="focus" data-icon="expand" title="专注阅读"></button><div class="sep"></div>
-<button id="pdf" data-icon="file" title="在新标签页查看当前 PDF 原页"><span>原文</span></button>
+<button id="pdf" @@HIDE_PDF@@ data-icon="file" title="在新标签页查看当前 PDF 原页"><span>原文</span></button>
 </header>
 <div class="pop" id="settings" hidden>
-<div class="row">中英词义联动<button id="wordMode" aria-pressed="true">已开启</button></div>
+<div class="row" @@HIDE_LOOKUP@@>中英词义联动<button id="wordMode" aria-pressed="true">已开启</button></div>
 <div class="row">字号<button id="minus">A−</button><output></output><button id="plus">A+</button></div>
 <div class="row">行距<button data-line="1.5">紧凑</button><button data-line="1.78">标准</button><button data-line="2.1">宽松</button></div>
 <div class="row">主题<button data-theme="">纸张</button><button data-theme="white">纯白</button><button data-theme="dark">夜间</button></div>
@@ -266,17 +270,12 @@ dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 <main><article lang="en">
 <div class="hero">
 <canvas width="1000" height="780" aria-hidden="true"></canvas>
-<div class="label">PHD THESIS</div>
-<h1>Big Tech Dream</h1>
-<div class="sub">Tech Workers and Interns<br>in China’s Internet Industry</div>
-<div class="author"><b>HE Tianjiao</b><i>·</i>Lingnan University<i>·</i>2026</div>
+<div class="label">@@CATEGORY@@</div>
+<h1>@@TITLE@@</h1>
+<div class="sub">@@SUBTITLE@@</div>
+<div class="author"><b>@@AUTHOR@@</b><i>·</i>@@PUBLISHER@@<i>·</i>@@YEAR@@</div>
 </div>
-<details id="bio" lang="zh-CN" open>
-<summary><strong>作者简介</strong><small>阅读器编注</small></summary>
-<p><b>何天骄</b>（何天驕，Tianjiao He）在香港岭南大学文化研究系攻读博士学位，师从<a href="https://www.ln.edu.hk/cultural/people/faculty/prof-pun-ngai" target="_blank" rel="noopener noreferrer">潘毅教授</a>。他在 2026 年完成的博士论文《大厂梦》追问：为什么明知工作时间长、竞争激烈，年轻人仍想进大厂？从学生到实习生，再到正式员工，他们对这份工作的期待又如何改变？</p>
-<p>为了从内部了解招聘和工作日常，何天骄在北京一家大型互联网企业做了四个月的招聘实习生。他把这段亲身经历与深度访谈、社交平台上的观察结合起来，研究实习生和正式员工如何学习、协作，又如何应对职场中的竞争与压力。</p>
-<div class="bio-sources"><a href="https://commons.ln.edu.hk/otd/277/" target="_blank" rel="noopener noreferrer">岭南大学论文库 ↗</a><a href="https://www.ln.edu.hk/cultural/news-and-events/events/research-findings-seminar-by-mr-he-tianjiao" target="_blank" rel="noopener noreferrer">文化研究系研究报告会 ↗</a><a href="#methodology" id="bioMethod">阅读第三章：研究方法 ↓</a></div>
-</details>
+@@BIO@@
 <div class="languages" lang="zh-CN"><span>英文原文<small class="guide">悬停对照译词 · 点击固定</small></span><span>简体中文<small>机器翻译 · 仅供参考</small></span></div>
 <section>@@BODY@@</section>
 <div id="chapterEnd" lang="zh-CN" hidden><button id="prevEnd"></button><button id="nextEnd"></button></div>
@@ -352,19 +351,18 @@ const paths={
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
 const root=document.documentElement, nav=$('nav'), mobile=matchMedia('(max-width:1080px)')
-const titles=['Abstract','Acknowledgements','Introduction','Literature Review','Methodology','History and Culture','Worker-Generated Content','Horse-Racing Competition','Wheels of the Vehicle','The Dashed Big Tech Dream','Conclusions','Appendix','Bibliography']
-const heads=all('h2'),blocks=all('section>*'),pages=all('[data-p]'),key='big-tech-dream-v1'
-heads[4].id='methodology'
-$('#bioMethod').onclick=e=>{e.preventDefault();jump(heads[4])}
+const {titles,firstNumbered,lastNumbered}=@@NAV@@
+const heads=all('h2'),blocks=all('section>*'),pages=all('[data-p]'),key='@@SLUG@@-v1'
 let state={size:20,line:1.78,theme:'',marks:[],pos:0,dual:true,words:true}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+@@CUSTOM@@
 @@CHAPTERS@@
 function layout(){
  $('#wordMode').textContent=state.words?'已开启':'已关闭'
  $('#wordMode').classList.toggle('on',state.words)
  $('#wordMode').setAttribute('aria-pressed',state.words)
- $('.guide').hidden=!state.words
+ $('.guide').hidden=!state.words||$('#wordMode').parentElement.hidden
  $('.guide').textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'轻点英文单词查看对应译文':'悬停对照译词 · 点击固定'
  document.body.classList.toggle('dual',state.dual)
  $('#dual').classList.toggle('on',state.dual)
@@ -481,13 +479,11 @@ backRef.onclick=()=>{
  target.scrollIntoView({block:'center'})
  target.focus({preventScroll:true})
 }
-let url='@@PDF_URL@@'
 function original(n){
- if(!url)url=URL.createObjectURL(new Blob([Uint8Array.from(atob('@@PDF@@'),c=>c.charCodeAt(0))],{type:'application/pdf'}))
- window.open(url+'#page='+n,'_blank','noopener')
+ window.open('assets/original.pdf#page='+n,'_blank','noopener')
 }
 $('#pdf').onclick=()=>original(chapters[active].pages[locate(chapters[active].pages)].dataset.p)
-all('figure').forEach(f=>f.onclick=()=>original(f.dataset.p))
+if(!$('#pdf').hidden)all('figure').forEach(f=>f.onclick=()=>original(f.dataset.p))
 setSidebar(!mobile.matches)
 resume()
 let layoutWidth=innerWidth,wasMobile=mobile.matches

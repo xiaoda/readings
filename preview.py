@@ -1,27 +1,25 @@
-"""仅在本机预览构建产物；传 --online 测试静态部署目录。"""
-import argparse
+"""仅在本机预览与 Vercel 相同的 public 目录。"""
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlsplit
 import os
 import re
 
-parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('--online', action='store_true')
-args = parser.parse_args()
-root = Path('public' if args.online else '.').resolve()
+root = (Path(__file__).resolve().parent / 'public').resolve()
 if not (root / 'index.html').is_file():
-    parser.error('请先运行 python scripts/build.py')
+    raise SystemExit('请先运行 python scripts/build.py')
 
 
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path in ('/', '/index.html'):
-            path, mime = '/index.html', 'text/html; charset=utf-8'
-        elif args.online and path == '/assets/original.pdf':
+        if path.endswith('/'):
+            path += 'index.html'
+        if re.fullmatch(r'/(?:books/[a-z0-9-]+/)?index\.html', path):
+            mime = 'text/html; charset=utf-8'
+        elif re.fullmatch(r'/books/[a-z0-9-]+/assets/original\.pdf', path):
             mime = 'application/pdf'
-        elif args.online and re.fullmatch(r'/assets/page-[0-9]+\.jpg', path):
+        elif re.fullmatch(r'/books/[a-z0-9-]+/assets/page-[0-9]+\.jpg', path):
             mime = 'image/jpeg'
         else:
             return self.send_error(404)
