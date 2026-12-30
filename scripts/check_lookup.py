@@ -17,6 +17,14 @@ def main():
     doc = BeautifulSoup(page.read_text('utf8'), 'html.parser')
     counts = Counter()
     examples = {
+        'Focusing on platform workers': '关注',
+        'starting point. Subsequently': '起点',
+        'paying attention to the professionals': '进一步关注',
+        'sustenance of digital platforms': '持续运转',
+        'backstage of digital capitalism, and': '幕后运作',
+        'powerful, holistic': '更具解释力',
+        'holistic, and critical': '更全面',
+        'critical perspective for the analysis': '更具批判性',
         'proliferate (Chen': '日益增多',
         'researchers start to investigate': '研究者',
         'investigate platform companies': '考察',
@@ -70,6 +78,10 @@ def main():
         for a,b,x,y in groups(json.loads(node.get('data-phrases','[]'))):
             assert a in words and b in words.values() and 0<=x<y<=len(zh), where
             counts['短语']+=1
+        if en.startswith('Focusing on platform workers'):
+            locations = [(x,y) for a,b,x,y in groups(json.loads(node['data-phrases']))
+                         if en[a:b]=='digital labour']
+            assert locations == [m.span() for m in re.finditer('数字劳动', zh)] and len(locations)==2, where
         counts['段落和标题']+=1
     assert counts['仅语境']==0, '发现无词义或说明的查词位置'
     assert not examples.keys()-checked.keys(), examples.keys()-checked.keys()

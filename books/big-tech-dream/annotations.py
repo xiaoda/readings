@@ -196,4 +196,32 @@ def annotations(en, zh, rows):
                             ('is largely','与过去分词连用，表示被动'),('and accountabilities','连接“运作”和“责任”，译文用顿号并列')]:
             notes[en.index(source)] = hint
         notes[en.index('receiving')]='受到、获得（此处译文调整了语序）'
+    if en.startswith('Focusing on platform workers is a good starting point.'):
+        # 意译的搭配整体定位，避免把 paying、point 等拆开后显示无关义项。
+        for source,target in [
+            ('Focusing on','关注'),('starting point','起点'),
+            ('Subsequently','在此基础上'),('paying attention to','进一步关注'),
+            ('and indeed','乃至'),('sustenance','持续运转'),
+            ('backstage','幕后运作'),('critical','更具批判性'),
+            ('holistic','更全面'),('powerful','更具解释力'),
+        ]:
+            literal(source,target)
+        # 用上下文限定重复词和语序有变化的两个并列结构。
+        for source,target,term in [
+            ('is a good','是一个很好','是'),('a good','是一个很好','一个'),
+            ('good starting','很好的起点','很好'),('enable','得以存在','得以'),
+            ('existence','得以存在','存在'),('and sustenance','存在并持续运转','并'),
+            ('can give','能让我们','能'),('give us','能让我们','让'),
+            ('us a clearer','能让我们','我们'),('clearer','更清楚地理解','更清楚地'),
+            ('understanding','更清楚地理解','理解'),('and of the system','以及这一制度','以及'),
+            ('system itself','这一制度本身','制度'),('itself','这一制度本身','本身'),
+            ('This will','这也将','这'),('will also','这也将','将'),('also provide','这也将','也'),
+            ('a more','提供一个','一个'),('more powerful','更具解释力','更'),
+            ('for the analysis','为分析数字劳动','为'),
+        ]:
+            a=en.index(source)
+            start=zh.index(target)+target.index(term)
+            assign(a,a+len(source.split()[0]),span=(start,start+len(term)))
+        notes[en.index('who enable')]='引导定语从句，修饰前面的劳动者'
+        notes[en.index('and critical')]='连接三个并列修饰语，译文用顿号分隔'
     return hits,notes,intervals
