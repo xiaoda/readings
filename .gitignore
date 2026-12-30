@@ -1,6 +1,8 @@
 /pdf/
 /.translation/
 /index.html
+/public/
+/.vercel/
 /zh.json
 /alignment.json
 /audit/*

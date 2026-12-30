@@ -42,7 +42,7 @@ header button,.pop button{min-width:36px;height:36px}
 .hide main,.hide header{margin:0}
 .reading header>*:not(#focus){display:none}
 .reading header{justify-content:flex-end;border:none;background:transparent;pointer-events:none}
-.reading #focus{pointer-events:auto;background:var(--bg);opacity:.58}
+.reading #focus{display:inline-flex;pointer-events:auto;background:var(--bg);opacity:.58}
 .reading #focus:hover{opacity:1}
 article{width:min(760px,86%);margin:auto;padding:0 0 35vh;font:var(--size)/var(--leading) Georgia,'Times New Roman',serif;overflow-wrap:anywhere}
 .hero{position:relative;isolation:isolate;margin:0 0 40px;padding:66px 0 45px;border-bottom:1px solid var(--line)}
@@ -71,8 +71,13 @@ figure{margin:1em 0}img{width:100%;height:auto;cursor:zoom-in}
 #results button{display:block;text-align:left;width:100%;height:auto;padding:10px;line-height:1.6}
 mark{background:#ffda8c;color:#35231a}
 #msg{position:fixed;left:50%;bottom:30px;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;transform:translateX(-50%)}
-@media(max-width:1080px){:root{--w:246px}article{width:88%}.sub{font-size:22px}canvas{width:40%}}
-@media(max-width:880px){header,main{margin:0}#shade{position:fixed;inset:0;background:#1115;z-index:3}#crumb span{display:none}}
+@media(max-width:1080px){
+ article{width:88%}.sub{font-size:22px}canvas{width:40%}
+ :root{--w:min(330px,86vw)}
+ header,main{margin:0}
+ #shade{position:fixed;inset:0;background:#1115;z-index:3}
+ html:has(body:not(.hide)),html:has(dialog[open]){overflow:hidden}
+}
 @media(max-width:620px){header{gap:1px;height:56px}.sep,#focus,#pdf span{display:none}#pdf{padding:0;border:0}#crumb{font-size:15px;padding-left:6px}.hero{padding:38px 0 25px;margin-bottom:28px}.sub{font-size:19px}.author{font-size:12px;margin-top:90px}.author i{margin:0 4px}canvas{width:45%;bottom:37px}h2{font-size:29px}article{font-size:calc(var(--size) - 2px)}}
 .zh,.languages{display:none}
 #dual{font-size:13px;padding:0 11px;white-space:nowrap}
@@ -93,7 +98,6 @@ mark{background:#ffda8c;color:#35231a}
 .dual figure,.dual section>p:not(:has(.zh)){max-width:760px;margin-inline:auto}
 .dual blockquote{padding:0;border:0}
 .dual blockquote>span{padding-left:1em;border-left:2px solid var(--red)}
-@media(max-width:1050px){#crumb span{display:none}}
 @media(max-width:760px){
  .dual .languages{display:block;margin:16px 0}.languages>span:first-child{display:none}
  .dual section>:has(>.zh){display:block}
@@ -128,7 +132,10 @@ dialog button{padding:6px 9px}
 #wordTip b{font:italic 16px Georgia;margin-right:10px}
 #wordTip span{font-weight:500}
 #wordTip small{opacity:.8}
-@media(max-width:760px){.languages .guide{display:none}}
+@media(max-width:760px){
+ .dual .languages>span:first-child{display:block;font-size:0;letter-spacing:0}
+ .languages .guide{display:block;margin:0 0 4px;font-size:12px}
+}
 article .hero{margin-bottom:0}
 #bio{margin:0 0 28px;padding:19px 0;border-bottom:1px solid var(--line);font:15px/1.85 'Microsoft YaHei',sans-serif;color:var(--ink)}
 #bio summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;line-height:1.5}
@@ -171,16 +178,76 @@ button:disabled{opacity:.3;cursor:default;background:none}
 #chapterEnd button{text-align:left}
 #chapterEnd #nextEnd{margin-left:auto;text-align:right;color:var(--red)}
 @media(max-width:620px){#chapterEnd button{font-size:12px}}
+#closeNav,#compactTitle{display:none}
+.pop{overflow:auto;overscroll-behavior:contain;max-height:calc(var(--visible,100dvh) - 76px)}
+#finder:not([hidden]){display:flex;flex-direction:column}
+#finder input{font-size:16px;flex:none}
+#results{min-height:0;overscroll-behavior:contain;overflow-wrap:anywhere}
+dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
+@media(max-width:1080px),(pointer:coarse){
+ header button,.pop button,#dismiss{min-width:44px;min-height:44px}
+ .subnav button,.chapterRow button,nav button,.tabs button,#chapterEnd button{min-height:44px}
+ .chapterRow .fold,.stepper button{width:44px;min-height:44px}
+ .chapterRow .fold svg{width:20px;height:20px}
+ .subnav button{font-size:14px}
+ .subnav button.deep{font-size:13px}
+ .tabs{margin:0 20px 8px}
+ footer{padding:10px 18px max(6px,env(safe-area-inset-bottom))}
+ #progress{height:36px;margin:2px 0 0;display:block}
+ .ref-links>*{min-height:44px;display:inline-flex;align-items:center}
+ .pop{top:68px;padding:12px}
+ #backRef{bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(max-width:1080px){
+ #closeNav{display:flex;margin-left:auto;width:44px;height:44px;font:25px Georgia;color:var(--gray)}
+ .brand{height:58px;padding:0 12px 0 20px}
+ header:after{content:'';position:absolute;bottom:-1px;left:0;height:2px;width:var(--read,0%);background:var(--red)}
+ .reading header:after{display:none}
+ header{gap:3px;padding:0 2%}
+ #settings .row{gap:2px}
+ dialog{padding:14px 18px}
+ dialog .ref-text{font-size:17px}
+}
+@media(max-width:860px){
+ #compactTitle{display:block;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:16px Georgia}
+ #crumb{display:none}
+}
+@media(max-width:620px){
+ header{gap:0;padding:0 4px}
+ .pop{top:56px;max-height:calc(var(--visible,100dvh) - 64px)}
+ #compactTitle{font-size:15px}
+ #dual{padding:0 7px}
+ #msg{white-space:nowrap}
+ .dual .author,.author{margin-top:clamp(94px,25vw,154px)}
+ .hero canvas{max-width:195px;bottom:49px}
+}
+@media(max-width:370px){
+ #compactTitle{font:14px Georgia}
+ #dual{font-size:12px}
+}
+@media(max-width:349px){#compactTitle:not(.numbered){visibility:hidden}}
+@media(max-height:480px) and (max-width:1080px){
+ header{height:48px}
+ .brand{position:absolute;right:6px;top:0;font-size:0;padding:0;height:44px;gap:0}
+ .brand svg{display:none}
+ .tabs{margin-bottom:3px}
+ footer{padding:4px 12px;display:flex;align-items:center;gap:10px}
+ .stepper{gap:4px;white-space:nowrap;font-size:0}
+ #percent{font-size:12px;min-width:35px;text-align:center}
+ #progress{min-width:0;flex:1}
+ .pop{top:49px;max-height:calc(var(--visible,100dvh) - 56px);padding:8px 12px}
+}
 </style>
 <div id="shade"></div>
-<aside>
-<div class="brand"><svg viewBox="0 0 34 34" stroke-width="2"><path d="M2 9v18q7-2 15 3 8-5 15-3V9M17 26V10Q13 5 6 5v18q7 0 11 3Zm0 0q5-3 11-3V5q-7 0-11 5" /></svg>Readings</div>
+<aside id="sidebar" aria-label="阅读导航">
+<div class="brand"><svg viewBox="0 0 34 34" stroke-width="2"><path d="M2 9v18q7-2 15 3 8-5 15-3V9M17 26V10Q13 5 6 5v18q7 0 11 3Zm0 0q5-3 11-3V5q-7 0-11 5" /></svg>Readings<button id="closeNav" aria-label="关闭目录">×</button></div>
 <div class="tabs"><button id="toc" class="on" data-icon="list">目录</button><button id="saved" data-icon="bookmark">书签</button></div>
-<nav></nav>
+<nav aria-label="章节和书签"></nav>
 <footer><div class="stepper"><button id="prev" aria-label="上一章">←</button>本章进度 <span id="percent"></span><button id="next" aria-label="下一章">→</button></div><input type="range" aria-label="本章进度" id="progress" max="1000" value="0"></footer>
 </aside>
 <header>
-<button id="menu" data-icon="panel" title="切换侧栏"></button><div class="sep"></div>
+<button id="menu" data-icon="panel" title="切换侧栏" aria-controls="sidebar"></button><div class="sep"></div>
+<div id="compactTitle"></div>
 <div id="crumb">Big Tech Dream<span id="chapter"></span></div>
 <button id="dual" title="切换中文对照" aria-pressed="true">中英对照</button>
 <button id="search" data-icon="search" title="全文搜索"></button>
@@ -284,7 +351,7 @@ const paths={
 }
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'
 all('[data-icon]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon)))
-const root=document.documentElement, nav=$('nav'), mobile=matchMedia('(max-width:880px)')
+const root=document.documentElement, nav=$('nav'), mobile=matchMedia('(max-width:1080px)')
 const titles=['Abstract','Acknowledgements','Introduction','Literature Review','Methodology','History and Culture','Worker-Generated Content','Horse-Racing Competition','Wheels of the Vehicle','The Dashed Big Tech Dream','Conclusions','Appendix','Bibliography']
 const heads=all('h2'),blocks=all('section>*'),pages=all('[data-p]'),key='big-tech-dream-v1'
 heads[4].id='methodology'
@@ -298,6 +365,7 @@ function layout(){
  $('#wordMode').classList.toggle('on',state.words)
  $('#wordMode').setAttribute('aria-pressed',state.words)
  $('.guide').hidden=!state.words
+ $('.guide').textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'轻点英文单词查看对应译文':'悬停对照译词 · 点击固定'
  document.body.classList.toggle('dual',state.dual)
  $('#dual').classList.toggle('on',state.dual)
  $('#dual').setAttribute('aria-pressed',state.dual)
@@ -308,17 +376,25 @@ function layout(){
  all('[data-line]').forEach(b=>b.classList.toggle('on',+b.dataset.line===state.line))
 }
 function reflow(fn){
- let el=blocks[here],top=el.getBoundingClientRect().top
- fn();layout();save()
- if(scrollY>0)scrollBy(0,el.getBoundingClientRect().top-top)
- update()
+ const point=readingPoint()
+ fn();layout();restorePoint(point);update();remember()
 }
-$('#menu').onclick=$('#shade').onclick=()=>{reflow(()=>document.body.classList.toggle('hide'));if(!marks)reveal(navButtons.get(highlighted))}
+function setSidebar(open){
+ document.body.classList.toggle('hide',!open)
+ $('#menu').setAttribute('aria-expanded',String(open))
+ $('main').inert=$('header').inert=mobile.matches&&open
+ if(open&&!marks)reveal(navButtons.get(highlighted))
+}
+$('#menu').onclick=()=>reflow(()=>setSidebar(document.body.classList.contains('hide')))
+$('#closeNav').onclick=$('#shade').onclick=()=>{
+ setSidebar(false)
+ $('#menu').focus({preventScroll:true})
+}
 let wasHidden=false
 $('#focus').onclick=()=>reflow(()=>{
  let active=document.body.classList.toggle('reading')
  if(active)wasHidden=document.body.classList.contains('hide')
- document.body.classList.toggle('hide',active||wasHidden)
+ setSidebar(!active&&!wasHidden)
  $('#focus').title=active?'退出专注阅读 (Esc)':'专注阅读'
 })
 $('#toc').onclick=()=>directory();$('#saved').onclick=()=>directory(true)
@@ -343,7 +419,7 @@ for(let [id,panel] of [['#type','#settings'],['#search','#finder']]){
  if(show&&id==='#search')$('#finder input').focus()
  }}
 document.addEventListener('click',e=>{if(!e.target.closest('.pop,#type,#search'))closePop()})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(document.body.classList.contains('reading'))$('#focus').click();if(mobile.matches)document.body.classList.add('hide')}})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePop();if(document.body.classList.contains('reading'))$('#focus').click();if(mobile.matches)setSidebar(false)}})
 const results=$('#results')
 $('#finder input').oninput=e=>{
  let q=e.target.value.trim().toLowerCase();results.replaceChildren()
@@ -405,17 +481,32 @@ backRef.onclick=()=>{
  target.scrollIntoView({block:'center'})
  target.focus({preventScroll:true})
 }
-let url
+let url='@@PDF_URL@@'
 function original(n){
  if(!url)url=URL.createObjectURL(new Blob([Uint8Array.from(atob('@@PDF@@'),c=>c.charCodeAt(0))],{type:'application/pdf'}))
  window.open(url+'#page='+n,'_blank','noopener')
 }
 $('#pdf').onclick=()=>original(chapters[active].pages[locate(chapters[active].pages)].dataset.p)
 all('figure').forEach(f=>f.onclick=()=>original(f.dataset.p))
-document.body.classList.toggle('hide',mobile.matches)
+setSidebar(!mobile.matches)
 resume()
-addEventListener('scroll',()=>{update();remember()},{passive:true})
-addEventListener('resize',update)
-mobile.addEventListener('change',()=>{if(document.body.classList.contains('reading'))$('#focus').click();document.body.classList.toggle('hide',mobile.matches)})
+let layoutWidth=innerWidth,wasMobile=mobile.matches
+// 旋转时可能先收到滚动事件，不让新排版覆盖旧阅读位置。
+addEventListener('scroll',()=>{
+ if(layoutWidth!==innerWidth)return
+ update();remember()
+},{passive:true})
+addEventListener('resize',()=>{
+ if(layoutWidth===innerWidth)return update()
+ layoutWidth=innerWidth
+ if(wasMobile!==mobile.matches){
+  wasMobile=wasHidden=mobile.matches
+  setSidebar(!mobile.matches&&!document.body.classList.contains('reading'))
+ }
+ restorePoint(state.reading);update();remember()
+})
+function fitPanels(){root.style.setProperty('--visible',(window.visualViewport?.height||innerHeight)+'px')}
+window.visualViewport?.addEventListener('resize',fitPanels)
+fitPanels()
 @@LOOKUP@@
 </script></html>

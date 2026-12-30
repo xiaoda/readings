@@ -69,8 +69,21 @@ function activate(i){
  }
  $('#backRef').hidden=true
 }
+function readingPoint(){
+ const rect=blocks[here].getBoundingClientRect()
+ return {chapter:active,ratio:ratio(),block:here,top:rect.top,height:rect.height}
+}
+function restorePoint(point){
+ const anchor=blocks[point.block]
+ if(owner.get(anchor)===active&&point.ratio>0&&point.ratio<1){
+  const rect=anchor.getBoundingClientRect()
+  // 标题维持距顶部的位置；长段落重排后按已读比例定位。
+  const top=point.height&&point.top<0?95-(95-point.top)*rect.height/point.height:point.top
+  scrollBy(0,rect.top-top)
+ }else scrollTo(0,max()*point.ratio)
+}
 function remember(){
- state.reading={chapter:active,ratio:ratio(),block:here,top:blocks[here].getBoundingClientRect().top}
+ state.reading=readingPoint()
  save()
 }
 function jump(el){
@@ -78,7 +91,7 @@ function jump(el){
  const i=owner.get(el)
  activate(i)
  if(el===chapters[i].head||el.matches('h3'))expand(i,true)
- if(mobile.matches)document.body.classList.add('hide')
+ if(mobile.matches)setSidebar(false)
  closePop()
  const start=el===chapters[i].head&&i>0
  scrollTo(0,start?0:scrollY+el.getBoundingClientRect().top-94)
@@ -145,6 +158,10 @@ function update(){
   highlighted=focus
   const number=part?' · '+part.querySelector('.en').textContent.split(' ')[0]:''
   $('#chapter').textContent=' /　'+(focus===bio?bioTitle:titles[active]+number)
+  const numbered=active>=2&&active<=10
+  $('#compactTitle').classList.toggle('numbered',numbered)
+  $('#compactTitle').textContent=part?number.slice(3):numbered?'Ch. '+(active-1):focus===bio?'Readings':titles[active]
+  $('#compactTitle').title=$('#chapter').textContent.slice(3)
   if(!marks){
    for(const [el,b] of navButtons){
     b.classList.toggle('on',el===focus)
@@ -158,6 +175,7 @@ function update(){
  const exists=state.marks.includes(here)
  $('#mark').classList.toggle('on',exists);$('#mark').title=exists?'移除书签':'添加书签'
  const progress=ratio()
+ $('header').style.setProperty('--read',progress*100+'%')
  $('#progress').value=progress*1000;$('#percent').textContent=Math.round(progress*100)+'%'
 }
 function resume(){
@@ -165,10 +183,7 @@ function resume(){
  const stored=state.reading
  if(stored&&chapters[stored.chapter]){
   activate(stored.chapter)
-  const anchor=blocks[stored.block]
-  if(owner.get(anchor)===active&&stored.ratio>0&&stored.ratio<1)
-   scrollTo(0,scrollY+anchor.getBoundingClientRect().top-stored.top)
-  else scrollTo(0,max()*stored.ratio)
+  restorePoint(stored)
  }else if(state.pos>0){
   // 旧版使用全文比例，先在完整布局中找回所在段落，再切换为章内位置。
   const y=state.pos*max(),anchor=blocks[locate(blocks,y-scrollY+105)]

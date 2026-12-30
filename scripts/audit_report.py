@@ -1,4 +1,4 @@
-"""合并逐条请求结果和人工比对结果。运行 python audit_report.py 后重新生成阅读器。"""
+"""合并逐条请求结果和人工比对结果。运行 python scripts/audit_report.py 后重新生成阅读器。"""
 import csv
 from check_links import read,save,refs,P
 from collections import Counter

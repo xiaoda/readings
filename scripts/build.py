@@ -1,7 +1,14 @@
-"""从本地论文生成离线阅读器。运行 python build.py。"""
-import base64, fitz, html, pathlib, re, json, sys
+"""在项目根目录运行 python scripts/build.py，生成离线版和在线版。"""
+import argparse, base64, fitz, html, pathlib, re, json, sys
 import citations
 P = pathlib.Path
+parser=argparse.ArgumentParser(description=__doc__)
+mode=parser.add_mutually_exclusive_group()
+mode.add_argument('--extract',action='store_true')
+mode.add_argument('--offline',action='store_true')
+mode.add_argument('--online',action='store_true')
+args=parser.parse_args()
+images={}
 source = next(P('pdf').glob('Big tech*.pdf'))
 doc = fitz.open(source)
 chapters = {5:'Abstract',13:'Acknowledgements',14:'Introduction',27:'Literature Review',52:'Methodology',64:'History and Culture',89:'Worker-Generated Content',105:'Horse-Racing Competition',131:'Wheels of the Vehicle',158:'The Dashed Big Tech Dream',183:'Conclusions',191:'Appendix',208:'Bibliography'}
@@ -13,7 +20,9 @@ def add(tag,n,t):
     out.append([tag,n,html.escape(t,quote=False)])
 def picture(n,top,bottom):
     pix=doc[n-1].get_pixmap(matrix=fitz.Matrix(2.3,2.3),clip=fitz.Rect(87,top,550,bottom))
-    out.append(['figure',n,f'<img loading="lazy" width="{pix.width}" height="{pix.height}" alt="PDF 第 {n} 页" src="data:image/jpeg;base64,{encode(pix.tobytes("jpg",jpg_quality=89))}">'])
+    name=f'page-{n}.jpg'
+    images[name]=pix.tobytes("jpg",jpg_quality=89)
+    out.append(['figure',n,f'<img loading="lazy" width="{pix.width}" height="{pix.height}" alt="PDF 第 {n} 页" src="assets/{name}">'])
 for n in [5,6,*range(13,224)]:
     page=doc[n-1]
     lines=[]
@@ -59,7 +68,7 @@ for n in [5,6,*range(13,224)]:
 def plain(s):
     return html.unescape(re.sub(r'<span data-p="\d+"></span>', '', s)).strip()
 
-if sys.argv[1:]==['--extract']:
+if args.extract:
     texts=list(dict.fromkeys(plain(s) for tag,n,s in out if tag!='figure' and (n<208 or tag=='h2')))
     P('.translation').mkdir(exist_ok=True)
     P('.translation/english.json').write_text(json.dumps(texts,ensure_ascii=False),'utf8')
@@ -84,8 +93,24 @@ def render(index,tag,n,s):
         s=f'<span class="en" data-pairs="{coords}">{s}</span><span class="zh" lang="zh-CN">{zh}</span>'
     return f'<{tag} data-p="{n}">{s}</{tag}>\n'
 body=''.join(render(i,*item) for i,item in enumerate(out))
-template=P('reader.html.in').read_text('utf8')
-template=template.replace('@@LOOKUP@@',P('lookup.js').read_text('utf-8-sig'))
-template=template.replace('@@CHAPTERS@@',P('chapters.js').read_text('utf-8-sig'))
-P('index.html').write_text(template.replace('@@BODY@@',body).replace('@@PDF@@',encode(source.read_bytes())),encoding='utf8')
-print(len(out),[s for tag,n,s in out if tag=='h2'])
+template=P('src/reader.html.in').read_text('utf8')
+template=template.replace('@@LOOKUP@@',P('src/lookup.js').read_text('utf-8-sig'))
+template=template.replace('@@CHAPTERS@@',P('src/chapters.js').read_text('utf-8-sig'))
+pdf=source.read_bytes()
+
+def write_page(path,content,pdf_url,embedded):
+    page=template.replace('@@BODY@@',content).replace('@@PDF_URL@@',pdf_url).replace('@@PDF@@',embedded)
+    path.write_text(page,encoding='utf8')
+    print(f'{path}: {path.stat().st_size:,} bytes')
+
+if not args.online:
+    offline=re.sub(r'src="assets/(page-\d+\.jpg)"',
+                   lambda m:'src="data:image/jpeg;base64,'+encode(images[m[1]])+'"',body)
+    write_page(P('index.html'),offline,'',encode(pdf))
+if not args.offline:
+    assets=P('public/assets')
+    assets.mkdir(parents=True,exist_ok=True)
+    (assets/'original.pdf').write_bytes(pdf)
+    for name,data in images.items():
+        (assets/name).write_bytes(data)
+    write_page(P('public/index.html'),body,'assets/original.pdf','')
