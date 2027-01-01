@@ -233,6 +233,7 @@ becomes 成为|变成
 bed 床上|床
 bedroom 卧室
 before 之前|以前
+behind 背后|后面
 beijing 北京
 beijing-tianjin-hebei 京津冀
 believe 相信|认为
@@ -356,6 +357,7 @@ cards 卡片
 career 职业生涯|职业道路|职业
 career-oriented 职业导向
 careers 职业生涯|职业道路|职业
+careful 仔细|细致|小心点儿|小心|留心|注意
 carefully 仔细
 carried 开展
 carries 承载|承担
@@ -787,6 +789,7 @@ drifted 漂移
 drive 推动|驱动
 driven 驱动|推动
 driver 司机|驱动力
+driving 推动|动力|开车|驶过
 drop 下降
 dropping 下降
 dry 干涸
@@ -827,6 +830,7 @@ embedded 嵌入
 embodiment 体现
 embryonic 萌芽
 emerge 出现|兴起
+emerged 涌现|出现
 emerges 出现|浮现
 emphasis 强调|重点
 emphasise 强调
@@ -905,6 +909,7 @@ evolving 演变
 exact 准确
 exactly 究竟|到底|准确
 exam-oriented 应试
+examination 考察|考试|考核|体检|备考
 examine 考察|探讨|研究
 examines 考察|探讨|研究
 examining 考察|探讨|研究
@@ -1316,6 +1321,7 @@ inclined 倾向
 inclining 倾向
 inclusive 包容
 incompetence 无能|不胜任
+increasingly 日益|越来越
 incredibly 难以置信|非常
 incubator 孵化器
 incurred 产生
@@ -2209,6 +2215,7 @@ region 地区
 regional 区域
 regions 地区|区域
 regular 正式|常规|定期
+regulating 调控|监管|规范|规制
 regulation 监管|规制|规定
 regulations 监管|规章|规定
 reinforces 强化
@@ -2584,6 +2591,7 @@ stars 明星
 start-ups 初创企业|创业公司|初创公司
 startled 受惊
 startup 初创公司
+startups 初创企业|创业公司
 state 国家|状态|形势|动向|格局
 state-assigned 国家分配
 station 站点|车站
@@ -2848,6 +2856,7 @@ treasure 珍惜
 treat 对待
 treated 对待
 treatment 待遇|治疗
+trends 趋势|走向
 trial 试验
 tricks 技巧
 tried 尝试

@@ -1,0 +1,59 @@
+LPT|Labour Process Theory|劳动过程理论|https://en.wikipedia.org/wiki/Labor_process_theory|从劳动如何被组织、监督和抵抗入手，分析企业与劳动者之间的权力关系。
+ICT|Information and Communication Technology|信息与通信技术|https://en.wikipedia.org/wiki/Information_and_communications_technology|涵盖计算机、网络和通信工具，是数字平台运转所依赖的技术基础。
+VC|Venture Capital|风险资本|https://en.wikipedia.org/wiki/Venture_capital|投资者用资金换取创业公司的股权，承担失败风险，也分享企业成长带来的收益。
+WTO|World Trade Organization|世界贸易组织|https://www.wto.org/english/thewto_e/whatis_e/whatis_e.htm|负责处理成员之间的贸易规则与争端。文中以中国入世为背景讨论行业开放。
+VIE|Variable Interest Entity|可变利益实体|https://www.rieti.go.jp/users/kan-si-yu/cn/c160914.html|文中指通过一系列合同安排，让境外上市主体对境内运营公司形成控制并享有经济利益。
+MAU|Monthly Active Users|月活跃用户数|https://en.wikipedia.org/wiki/Active_users|一个月内使用过产品的去重用户数。什么算作活跃，取决于平台的统计口径。
+WGC|Worker-Generated Content|劳动者生成内容|https://html.rhhz.net/society/html/2014-04-06.htm#:~:text=worker-generated%20content|强调内容是在劳动过程中由劳动者创造的，提醒读者关注内容背后的劳动。
+LMC|Labor and Monopoly Capital|布雷弗曼著作《劳动与垄断资本》|https://en.wikipedia.org/wiki/Labor_and_Monopoly_Capital|这本书讨论管理者如何把工作的构思与执行分开，从而控制劳动过程。
+TWC|Tech Workers Coalition|科技工作者联盟|https://techworkerscoalition.org/|由科技行业劳动者发起的组织，关注职场权益以及技术的社会影响。
+AI|Artificial Intelligence|人工智能|https://en.wikipedia.org/wiki/Artificial_intelligence|文中关注企业怎样利用算法和模型改变工作内容与人员分工。
+TA|Talent Acquisition|人才招聘，本文指人才招聘专员|https://www.ibm.com/think/insights/talent-acquisition-strategy|负责寻找候选人、筛选简历并推动招聘，侧重招到合适的人。
+RC|Recruitment Coordinator|招聘协调员|https://resources.workable.com/recruiting-coordinator-job-description|负责安排面试、协调时间和跟进流程，侧重让招聘顺利进行。
+UX|User Experience|用户体验|https://en.wikipedia.org/wiki/User_experience|指用户在使用产品时的整体感受，例如能否顺利找到并完成一项操作。
+PM|Product Manager|产品经理|https://en.wikipedia.org/wiki/Product_manager|负责明确产品要解决的问题、确定需求优先级，并协调设计和研发落地。
+BU|Business Unit|业务单元、事业部|https://en.wikipedia.org/wiki/Strategic_business_unit|大型企业按产品或业务划分的经营单位，通常有自己的团队和业绩目标。
+PE|Private Equity|私募股权投资|https://en.wikipedia.org/wiki/Private_equity|投资者以非公开方式取得企业股权，通常通过上市或股权转让等方式退出。
+IPO|Initial Public Offering|首次公开募股|https://en.wikipedia.org/wiki/Initial_public_offering|公司第一次向公众发售股票，是早期投资者可能实现退出的重要节点。
+BAT|Baidu, Alibaba, Tencent|百度、阿里巴巴、腾讯|https://www.caixinglobal.com/2017-12-29/2017-sees-major-changes-in-chinas-tech-landscape-101191459.html|用三家公司的英文名首字母概括中国互联网行业较早形成的三大巨头。
+PDD|Pinduoduo|拼多多|https://en.wikipedia.org/wiki/Pinduoduo|文中用这一简称指以拼团购物起家的电商平台及相关企业。
+TME|Tencent Music Entertainment|腾讯音乐娱乐集团|https://en.wikipedia.org/wiki/Tencent_Music|腾讯旗下经营在线音乐与音频服务的企业。
+CNNIC|China Internet Network Information Center|中国互联网络信息中心|https://en.wikipedia.org/wiki/China_Internet_Network_Information_Center|负责发布《中国互联网络发展状况统计报告》，是文中互联网普及数据的来源之一。
+PCCW|Pacific Century CyberWorks|电讯盈科|https://en.wikipedia.org/wiki/PCCW|香港的电信和媒体企业，文中用这一简称指公司而非产品。
+CSRC|China Securities Regulatory Commission|中国证券监督管理委员会|https://en.wikipedia.org/wiki/China_Securities_Regulatory_Commission|负责证券期货市场监管，文中涉及企业上市与融资。
+WFOE|Wholly Foreign-Owned Enterprise|外商独资企业|https://en.wikipedia.org/wiki/Wholly_foreign-owned_enterprise|由境外投资者全资设立的境内公司，文中用于说明跨境投资的组织结构。
+SP|Service Provider|服务提供商|https://en.wikipedia.org/wiki/Service_provider|在文中所述的移动互联网业务中，负责把服务提供给用户，区别于制作内容的一方。
+CP|Content Provider|内容提供商|https://dictionary.cambridge.org/dictionary/english/content-provider|提供文字、音乐、游戏等内容的一方，可能通过其他企业的渠道触达用户。
+TMD|Toutiao, Meituan, Didi|今日头条、美团、滴滴|https://www.jiemian.com/article/2977032.html|以三家平台的拼音首字母合称移动互联网时代崛起的企业，与较早的 BAT 对照。
+EU|European Union|欧洲联盟|https://european-union.europa.eu/principles-countries-history/principles-and-values/aims-and-values_en|由欧洲多个国家组成的政治经济联盟，文中涉及其对数字平台的监管。
+GDPR|General Data Protection Regulation|欧盟《通用数据保护条例》|https://gdpr.eu/what-is-gdpr/|规定个人数据应如何收集、使用和保护，并赋予个人相应的数据权利。
+LLM|Large Language Model|大语言模型|https://en.wikipedia.org/wiki/Large_language_model|通过大量文本训练、能根据上下文生成语言的模型，可用于写作、问答和编程。
+HR|Human Resources|人力资源|https://en.wikipedia.org/wiki/Human_resources|文中既可指公司的人力资源部门，也可指负责招聘或员工事务的工作人员。
+HRM|Human Resource Management|人力资源管理|https://en.wikipedia.org/wiki/Human_resource_management|企业围绕招聘、培训、考核和薪酬等环节组织和管理人员的做法。
+OA|Office Automation|办公自动化|https://en.wikipedia.org/wiki/Office_automation|通过企业内部系统办理请假、审批、报销等日常事务。
+MRD|Marketing Requirement Document|市场需求文档|https://en.wikipedia.org/wiki/Market_requirements_document|从市场、用户和竞争情况出发，说明为什么值得做某个产品。
+PRD|Product Requirement Document|产品需求文档|https://en.wikipedia.org/wiki/Product_requirements_document|把用户需求转为具体功能、使用流程和规则，供设计与研发团队执行。
+PMD|Project Management Document|项目管理文档|https://pmstudycircle.com/PROJECT-MANAGEMENT-DOCUMENTS/|记录项目进度、分工和交付节点，便于团队协调工作。
+UGC|User-Generated Content|用户生成内容|https://en.wikipedia.org/wiki/User-generated_content|由平台用户发布的帖子、视频或评论等内容，区别于平台自行制作的内容。
+IDDL|International Division of Digital Labour|数字劳动国际分工|https://www.econstor.eu/bitstream/10419/321957/1/University-of-Westminster-Press_9781911534068.pdf#page=68|关注不同国家和地区的劳动者如何分担硬件制造、软件开发等数字生产环节。
+GPA|Grade Point Average|平均绩点|https://en.wikipedia.org/wiki/Grading_in_education|将各门课程的成绩换算为绩点后求平均，常用于求职时的学业表现筛选。
+ROI|Return on Investment|投资回报率|https://en.wikipedia.org/wiki/Return_on_investment|用净收益与投入成本的比值衡量一笔投入是否划算。
+IM|Instant Messaging|即时通信|https://en.wikipedia.org/wiki/Instant_messaging|支持实时收发消息的工具，在企业中也用于分派任务和协调工作。
+BBC|British Broadcasting Corporation|英国广播公司|https://en.wikipedia.org/wiki/BBC|英国公共广播机构，在本文中作为新闻报道的来源出现。
+STEM|Science, Technology, Engineering and Mathematics|科学、技术、工程与数学|https://en.wikipedia.org/wiki/Science,_technology,_engineering,_and_mathematics|把四类相关学科合称为一组，常用于讨论教育背景和人才供给。
+USTC|University of Science and Technology of China|中国科学技术大学|https://en.ustc.edu.cn/|位于合肥的研究型大学，文中使用其英文校名的首字母缩写。
+HIT|Harbin Institute of Technology|哈尔滨工业大学|https://en.hit.edu.cn/|以理工科见长的大学，文中使用其英文校名的首字母缩写。
+FLSA|Fair Labor Standards Act|美国《公平劳动标准法》|https://en.wikipedia.org/wiki/Fair_Labor_Standards_Act_of_1938|美国有关最低工资、加班报酬等劳动标准的联邦法律。
+SOEs|State-Owned Enterprises|国有企业|https://en.wikipedia.org/wiki/State-owned_enterprise|由国家拥有或控股的企业，文中用于比较不同类型雇主的工作条件。
+NCC|Non-Compete Clause|竞业限制条款|https://en.wikipedia.org/wiki/Non-compete_clause|约定劳动者离职后一定时期内不得从事特定竞争性工作的条款。
+CVTE|Guangzhou Shiyuan Electronic Technology Company Limited|视源股份|https://www.cvte.com/|以显示、交互设备等业务为主的科技企业，文中用英文简称代指公司。
+BI-RADS|Breast Imaging Reporting and Data System|乳腺影像报告和数据系统|https://en.wikipedia.org/wiki/BI-RADS|用统一术语和分类表达乳腺影像检查结果，便于不同人员理解同一份报告。
+ECMO|Extracorporeal Membrane Oxygenation|体外膜肺氧合|https://en.wikipedia.org/wiki/Extracorporeal_membrane_oxygenation|通过体外循环帮助血液进行气体交换，为重症患者提供生命支持。
+RIETI|Research Institute of Economy, Trade and Industry|日本经济产业研究所|https://www.rieti.go.jp/en/|从事经济与产业政策研究的日本研究机构，文中作为研究资料的出处。
+C9|C9 League|九校联盟|https://en.wikipedia.org/wiki/C9_League|中国九所高校组成的联盟，文中用来说明招聘时对院校背景的区分。
+B2B|Business to Business|企业对企业|https://en.wikipedia.org/wiki/Business-to-business|一家企业向另一家企业提供产品或服务，例如销售企业管理软件。
+C2C|Consumer to Consumer|个人对个人|https://en.wikipedia.org/wiki/Customer_to_customer|平台撮合个人买家与个人卖家进行交易，例如个人之间的二手商品买卖。
+C 端|Consumer|面向个人消费者|https://en.wikipedia.org/wiki/Consumer|产品主要供个人日常使用，例如消费者使用的外卖应用。
+B 端|Business|面向企业客户|https://en.wikipedia.org/wiki/Business-to-business|产品主要帮助企业开展业务，例如商家使用的订单管理系统。
+G 端|Government|面向政府客户|https://en.wikipedia.org/wiki/Business-to-government|以政府部门为服务对象，例如为政务服务搭建信息系统。
+ICU|996.ICU|反对超长工时的网络行动，“工作 996，生病 ICU”|https://github.com/996icu/996.ICU|这里指 996.ICU 行动，借重症监护室的缩写表达对超长工时的抗议。

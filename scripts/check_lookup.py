@@ -15,8 +15,60 @@ def main():
     root = Path(__file__).resolve().parents[1]
     page = root / 'public/books/big-tech-dream/index.html'
     doc = BeautifulSoup(page.read_text('utf8'), 'html.parser')
+    gb,us = (json.loads(doc.select_one('#ipa-en-'+region).string) for region in ('gb','us'))
+    assert (gb['labour'],us['labour'])==('ˈleɪbə','ˈleɪbər')
+    assert (gb['market'],us['market'])==('ˈmɑːkɪt','ˈmɑːrkɪt')
+    assert gb['driving']==us['driving']=='ˈdraɪvɪŋ'
+    for ipa in (gb,us):
+        assert all(v and '/' not in v and 'ɹ' not in v for v in ipa.values())
+    abbreviations = doc.select('section a.abbr')
+    assert abbreviations and not doc.select('section a a'), '简称链接缺失或嵌套链接'
+    for a in abbreviations:
+        assert a['href'].startswith('https://') and a['target']=='_blank'
+        assert 'noopener' in a['rel'] and a['title'] and a['aria-label']
+        assert a['data-note'] and a['data-meaning'] and a['data-full']
+        assert a.text not in ('AM','USD','QQ','REDnote')
+        if a.text=='PM':
+            assert a['data-meaning']=='产品经理' and not str(a.previous_sibling).rstrip()[-1:].isdigit()
+    refs=doc.select('.ref')
+    assert len(refs)==180
+    for ref in refs:
+        assert ref.select_one('.ref-tools')['data-title']
+        assert ref.select_one('a[href^="https://xueshu.baidu.com/s?wd="]')
+        assert ref.select_one('a[href^="https://scholar.google.com/"]')
+    for name in ('BBC','CNNIC'):
+        for a in abbreviations:
+            if a.text==name:
+                year = a.find_next_sibling('a')
+                assert 'cite' in year['class'] and year.text.isdigit()
     counts = Counter()
     examples = {
+        'Ever since digital platforms': '自从',
+        'state that is fragmented': '状态',
+        'unstable, and precarious': '不稳定',
+        'precarious (Jones': '缺乏保障',
+        'systems and labour organisation of the professionals': '制度',
+        'engaged in design, programming': '从事',
+        'human beings are interconnected': '人与人',
+        'develop a mature': '摸索出',
+        'business model that could cover': '商业',
+        'cover the huge costs': '负担',
+        'extract surplus from user data': '攫取',
+        'network with more, even countless': '建立联系',
+        'leveraging the network effects': '借助',
+        'amounts of activity data': '数量',
+        'industrial capital to information': '产业',
+        'underlying logic of capital accumulation': '底层',
+        'driving or regulating forces': '推动',
+        'regulating forces of the state': '调控',
+        'forces of the state and government': '作用',
+        'behind the wave of digitalisation': '背后',
+        'power of venture capital and transnational': '影响力',
+        'careful examination and analysis': '仔细',
+        'examination and analysis. The work systems': '考察',
+        'driving forces behind the development of platform capitalism': '动力',
+        'driving to work, restricting': '开车',
+        'examination or refuses to participate': '考试',
         'Focusing on platform workers': '关注',
         'starting point. Subsequently': '起点',
         'paying attention to the professionals': '进一步关注',

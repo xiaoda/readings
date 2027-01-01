@@ -1,4 +1,5 @@
 """在最终校订的段落上对齐。短语限定查找范围，旧注意力只提供位置线索。"""
+import json
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -177,7 +178,70 @@ def sentence_ranges(en, zh, rows, words):
     return limits
 
 
+# 已逐句校订的段落不再根据相对距离猜测词义。每行由译文起始片段及
+# 按原文顺序排列的词条组成：_ 连接词组，@2 指本句第二处，~ 表示省译说明。
+proofs = json.loads(Path(__file__).with_name('alignment-1.1.json').read_text('utf8'))
+
+
+def proofread(en,zh,pairs,lines):
+    words = list(zip(*[iter(pairs)]*4, strict=True))
+    result, hints, units, spans = [], [], [], []
+    starts = [zh.index(prefix) for prefix,_ in lines]+[len(zh)]
+    if starts[0] or starts!=sorted(set(starts)):
+        raise ValueError(f'译文分句错位：{en[:40]}')
+    i = 0
+    for (_,line),lo,hi in zip(lines,starts[:-1],starts[1:],strict=True):
+        for entry in line.split():
+            source,_,note = entry.partition('~')
+            source,_,target = source.partition('=')
+            parts = source.split('_')
+            selected = words[i:i+len(parts)]
+            if [en[a:b] for a,b,_,_ in selected]!=parts:
+                raise ValueError(f'原词错位：{entry}，{en[:40]} 第 {i+1} 词')
+            a,b = selected[0][0],selected[-1][1]
+            i += len(parts)
+            if len(parts)>1:
+                units.append((a,b))
+            if target:
+                term,_,rank = target.partition('@')
+                term = term.replace('_',' ')
+                positions = list(re.finditer(re.escape(term),zh[lo:hi]))
+                if len(positions)<int(rank or 1):
+                    raise ValueError(f'未找到译词：{entry}，{zh[lo:hi]}')
+                match = positions[int(rank or 1)-1]
+                x,y = lo+match.start(),lo+match.end()
+            else:
+                note = note or grammar[source.lower()]
+                x,y = -lo-1,hi
+            for start,end,_,_ in selected:
+                result.extend((start,end,x,y))
+                if note:
+                    hints.append(f'{start}:{note}')
+    if i!=len(words):
+        raise ValueError(f'漏词：{en[words[i][0]:]}')
+    # 年代、缩写的标点和数字也属于可点击范围。
+    for m in re.finditer(r'\b(?:\d{2,4}s|U\.\s*S\.|e\.g\.)',en):
+        units = [(a,b) for a,b in units if not (m.start()<=a<b<=m.end())]
+        units.append(m.span())
+    # 仅当人工词位完整覆盖词组时，才显示附加的词组释义。
+    keys = [en[a:b].lower() for a,b,_,_ in words]
+    for i,key in enumerate(keys):
+        for group,values in phrases.get(key,()):
+            j=i+len(group)
+            if keys[i:j]!=group:
+                continue
+            coords=result[4*i:4*j]
+            x,y=min(coords[2::4]),max(coords[3::4])
+            if x>=0 and zh[x:y] in values:
+                spans.extend((coords[0],coords[-3],x,y))
+                break
+    return result,spans,';'.join(hints),sorted(units)
+
+
 def refine(en, zh, pairs, manual=False):
+    for prefix,lines in proofs.items():
+        if en.startswith(prefix):
+            return proofread(en,zh,pairs,lines)
     rows = list(zip(*[iter(pairs)] * 4, strict=True))
     words = [en[a:b].lower().removesuffix('’s').removesuffix("'s") for a,b,_,_ in rows]
     matches = {}

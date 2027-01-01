@@ -1,6 +1,7 @@
 """在项目根目录运行 python scripts/build.py，生成阅读器。"""
 import argparse, shutil, fitz, html, pathlib, re, json, sys
 import citations
+import abbreviations
 from word_lookup import refine
 from revisions import combine, revise, repair_quote, join_fragments
 P = pathlib.Path
@@ -150,7 +151,7 @@ def render(index,tag,n,s):
     join=''
     if index>=ref_start:
         i=index-ref_start
-        title=html.escape(ref_titles[str(i)])
+        title=html.escape(citations.CHINESE_TITLES.get(i,ref_titles[str(i)]))
         return f'<p class="ref" id="ref-{i}" data-p="{n}"><span class="ref-zh" lang="zh-CN">{title}</span>{citations.bibliography(i,s,records)}</p>\n'
     if tag=='figure':
         s+=caption(figure_lines[str(n)])
@@ -171,7 +172,7 @@ def render(index,tag,n,s):
         coords=json.dumps(pairs,separators=(',',':'))
         s=f'<span class="en" data-pairs="{coords}"{extra}>{s}</span><span class="zh" lang="zh-CN">{zh}</span>'
     return f'<{tag} data-p="{n}"{join}>{s}</{tag}>\n'
-body=''.join(render(i,*item) for i,item in enumerate(out))
+body=''.join(abbreviations.annotate(render(i,*item)) for i,item in enumerate(out))
 assets=args.output/'assets'
 assets.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(source,assets/'original.pdf')

@@ -241,7 +241,6 @@ behavior 行为
 behaviour 行为
 behavioural 行为
 behaviours 行为
-behind 后面
 being 状态
 believes 认为
 beneficial 有利
@@ -320,7 +319,6 @@ capitalistic 资本
 capitalists 资本家|资本主义
 car 车子|汽车
 care 照顾
-careful 小心点
 caribbean 加勒比
 carnival 狂欢
 cars 汽车
@@ -815,7 +813,6 @@ downloading 下载
 downloads 下载
 downstairs 下楼
 drink 饮料
-driving 开车
 dual 双重
 dumbbells 哑铃
 duration 时间|期限
@@ -865,7 +862,6 @@ email 邮件|电子邮件
 embarrassed 难为情
 embrace 拥抱
 embracing 拥抱
-emerged 出现
 emergence 出现
 emergency 紧急
 emergent 新兴
@@ -970,7 +966,6 @@ exacerbated 严重
 exaggerated 夸大其词|夸大
 exaggeration 夸张
 exam 考试
-examination 考试
 examinations 考试
 examples 例子
 exams 考试
@@ -1400,7 +1395,6 @@ incorporating 纳入
 increase 增加
 increased 增加
 increasing 增加|增长
-increasingly 越来越|越来越少
 incubation 孵化
 indebted 负债
 indefinitely 无限期|无限
@@ -2323,7 +2317,6 @@ registration 登记
 regrets 遗憾|很遗憾
 regulate 管理|规范
 regulated 规范
-regulating 监管|条例|规范
 regulators 监管部门
 regulatory 监管
 reinforced 强化
@@ -2664,7 +2657,6 @@ start 开始
 started 开始
 starting 开始
 starts 开始
-startups 开始
 state-led 国家主导
 state-owned 国有|国有企业
 statement 声明
@@ -2892,7 +2884,6 @@ travelling 旅行
 treadmills 跑步机
 tremendous 巨大
 trend 趋势
-trends 趋势
 trillion 万亿|万亿元|万亿美元
 troublesome 麻烦
 true 真实

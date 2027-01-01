@@ -119,6 +119,8 @@ figcaption p:first-child,.dual .ref-zh{color:var(--red);font-weight:600}
  .dual article{width:88%;font-size:calc(var(--size) - 2px)}
  #dual{padding:0 6px}
 }
+a.abbr{color:var(--red);text-decoration:underline dashed currentColor;text-underline-offset:.2em;text-decoration-thickness:1px}
+a.abbr:hover,a.abbr:focus-visible{color:var(--red);text-decoration-style:solid;background:var(--wash)}
 .cite{color:var(--red);text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.2em}
 .cite:hover,.cite:focus-visible{background:var(--wash);text-decoration-style:solid}
 .ref-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font:14px 'Segoe UI','Microsoft YaHei',sans-serif}
@@ -128,6 +130,14 @@ figcaption p:first-child,.dual .ref-zh{color:var(--red);font-weight:600}
 .ref-links .readable:hover{color:var(--red)}
 .ref-note:not(:empty){display:block;font:13px/1.6 'Segoe UI','Microsoft YaHei',sans-serif;margin-top:10px;color:var(--gray)}
 dialog{color:var(--ink);background:var(--bg);width:min(510px,92vw);border:1px solid var(--line);padding:22px 25px 26px;border-radius:16px;box-shadow:0 16px 60px #0002}
+#abbrDialog p{line-height:1.7;margin:12px 0}
+#abbrHeading{color:var(--ink);overflow-wrap:anywhere}
+#abbrFull{color:var(--gray);overflow-wrap:anywhere}
+.ref-tools{display:block;border-top:1px solid var(--line);margin-top:14px}
+.ref-tools[hidden]{display:none}
+.ref-tools input{max-width:100%;width:100%}
+.ref-tools .ref-links{gap:6px}
+.ref-tools a,.ref-tools button{padding:8px}
 dialog::backdrop{background:#18161150}
 dialog .ref-text{display:block;font:19px/1.6 Georgia,serif;margin:12px 0 20px;overflow-wrap:anywhere}
 dialog .row{color:var(--gray)}
@@ -139,8 +149,10 @@ dialog button{padding:6px 9px}
 ::highlight(word-en),::highlight(word-zh){color:#381e0c;background-color:#ffd688;text-decoration:underline #b86720}
 ::highlight(word-context){background-color:#d787382d;text-decoration:underline dotted var(--red)}
 #wordTip{position:fixed;z-index:3;max-width:min(310px,90vw);padding:6px 12px;background:var(--ink);color:var(--bg);border-radius:7px;box-shadow:0 3px 13px #23180c24;pointer-events:none;line-height:1.6;overflow-wrap:anywhere}
-#wordTip.locked:before{content:'●';color:#e5924c;font-size:11px;margin-right:7px}
 #wordTip span{font-weight:500}
+#wordTip .sounds{display:flex;flex-wrap:wrap;gap:2px 14px;margin-bottom:3px}
+#wordTip .ipa{font:normal 16px/1.5 "Segoe UI","DejaVu Sans",sans-serif;overflow-wrap:anywhere}
+#wordTip .ipa b{font:500 12px/1.5 system-ui;margin-right:5px;opacity:.75}
 #wordTip small{display:block;font-size:13px;line-height:1.55;margin-top:3px;opacity:.92}
 #wordTip button:not([hidden]){display:block;pointer-events:auto;min-height:36px;font-size:14px;text-decoration:underline;text-underline-offset:3px;margin-left:auto}
 #wordTip mark{background:#ffd688;color:#381e0c;border-radius:2px;padding:0 1px}
@@ -288,15 +300,25 @@ dialog{max-height:90dvh;overflow:auto;overscroll-behavior:contain}
 <div class="author"><b>@@AUTHOR@@</b><i>·</i>@@PUBLISHER@@<i>·</i>@@YEAR@@</div>
 </div>
 @@BIO@@
-<div class="languages" lang="zh-CN"><span>英文原文<small class="guide">悬停对照译词 · 点击固定</small></span><span>简体中文<small>AI 译文 · 仅供参考</small></span></div>
+<div class="languages" lang="zh-CN"><span>英文原文<small class="guide">点击单词查译文 · 再点关闭</small></span><span>简体中文<small>AI 译文 · 仅供参考</small></span></div>
 <section>@@BODY@@</section>
 <div id="chapterEnd" lang="zh-CN" hidden><button id="prevEnd"></button><button id="nextEnd"></button></div>
 </article></main>
 <div id="msg" role="status" hidden></div>
+<!--
+@@IPA_NOTICES@@
+-->
+<script type="application/json" id="ipa-en-gb">@@IPA_GB@@</script>
+<script type="application/json" id="ipa-en-us">@@IPA_US@@</script>
 <div id="wordTip" role="status" hidden></div>
+<dialog id="abbrDialog" aria-labelledby="abbrHeading">
+ <div class="row"><strong id="abbrHeading"></strong><button aria-label="关闭" autofocus>×</button></div>
+ <p id="abbrFull" lang="en"></p><p id="abbrNote"></p>
+ <div class="ref-links"><a id="abbrMore" target="_blank" rel="noopener noreferrer">进一步阅读 ↗</a></div>
+</dialog>
 <dialog id="citation" aria-labelledby="refHeading">
  <div class="row"><strong id="refHeading">参考文献</strong><button id="toRef">在书目中定位 ↓</button><button id="dismiss" aria-label="关闭">×</button></div>
- <div id="refContent"></div><small id="host"></small>
+ <div id="refContent"></div>
 </dialog>
 <button id="backRef" hidden>↑ 返回引用处</button>
 <script>
@@ -375,7 +397,7 @@ function layout(){
  $('#wordMode').classList.toggle('on',state.words)
  $('#wordMode').setAttribute('aria-pressed',state.words)
  $('.guide').hidden=!state.words||$('#wordMode').parentElement.hidden
- $('.guide').textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'轻点英文单词查看对应译文':'悬停对照译词 · 点击固定'
+ $('.guide').textContent=matchMedia('(pointer:coarse), (max-width:760px)').matches?'轻点英文单词查看对应译文':'点击单词查译文 · 再点关闭'
  document.body.classList.toggle('dual',state.dual)
  $('#dual').classList.toggle('on',state.dual)
  $('#dual').setAttribute('aria-pressed',state.dual)
@@ -456,21 +478,14 @@ $('section').addEventListener('click',e=>{
  const ref=$('#ref-'+link.dataset.ref)
  originLink=link
  $('#refContent').replaceChildren(...Array.from(ref.children,node=>node.cloneNode(true)))
- const copy=document.createElement('button')
- copy.textContent='复制检索词'
- copy.onclick=async()=>{
-   const query=new URL(ref.querySelector('a:last-of-type').href).searchParams.get('q')
-   try{
-     await navigator.clipboard.writeText(query)
-     copy.textContent='已复制'
-   }catch{
-     const field=document.createElement('input')
-     field.readOnly=true;field.value=query;field.setAttribute('aria-label','检索词')
-     copy.replaceWith(field);field.select()
-   }
+ const tools=$('#refContent .ref-tools')
+ tools.hidden=false
+ tools.querySelector('input')?.remove()
+ for(const btn of tools.querySelectorAll('[data-copy]')){
+   btn.disabled=false
+   btn.textContent=btn.dataset.label
  }
- $('#refContent .ref-links').append(copy)
- $('#host').textContent=ref.querySelectorAll('a').length===1?'':'首选站点：'+link.hostname
+ $('#refContent .toggle-search').remove()
  $('#toRef').onclick=()=>{
    citation.close()
    jump(ref)
@@ -480,10 +495,67 @@ $('section').addEventListener('click',e=>{
  citation.showModal()
 })
 $('#dismiss').onclick=()=>citation.close()
-citation.onclick=e=>{
- const rect=citation.getBoundingClientRect()
- if(e.target===citation&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))citation.close()
+const abbrDialog=$('#abbrDialog')
+$('#abbrDialog button').onclick=()=>abbrDialog.close()
+for(const modal of [citation,abbrDialog]){
+ modal.onclick=e=>{
+   const rect=modal.getBoundingClientRect()
+   if(e.target===modal&&(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom))modal.close()
+ }
 }
+for(const tools of document.querySelectorAll('.ref .ref-tools')){
+ const toggle=document.createElement('button')
+ toggle.className='toggle-search'
+ toggle.textContent='更多检索'
+ toggle.setAttribute('aria-expanded','false')
+ tools.hidden=true
+ tools.closest('.ref').querySelector('.ref-links').append(toggle)
+ toggle.onclick=()=>{
+   tools.hidden=!tools.hidden
+   toggle.setAttribute('aria-expanded',String(!tools.hidden))
+   toggle.textContent=tools.hidden?'更多检索':'收起检索'
+ }
+ for(const [kind,label] of [['title','复制题名'],['zh','复制中文译名']]){
+   if(kind==='zh'&&tools.dataset.title===tools.closest('.ref').querySelector('.ref-zh').textContent)continue
+   const btn=document.createElement('button')
+   btn.dataset.copy=kind
+   btn.textContent=label
+   btn.dataset.label=label
+   btn.setAttribute('aria-live','polite')
+   tools.querySelector('.ref-links:last-child').append(btn)
+ }
+}
+document.addEventListener('click',async e=>{
+ const link=e.target.closest('a.abbr')
+ if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   e.preventDefault()
+   $('#abbrHeading').textContent=link.textContent+' · '+link.dataset.meaning
+   $('#abbrFull').textContent=link.dataset.full
+   $('#abbrNote').textContent=link.dataset.note
+   $('#abbrMore').href=link.href
+   abbrDialog.showModal()
+   return
+ }
+ const btn=e.target.closest('button[data-copy]')
+ if(!btn)return
+ const tools=btn.closest('.ref-tools')
+ const title=btn.dataset.copy==='zh'?tools.parentNode.querySelector('.ref-zh').textContent:tools.dataset.title
+ const label=btn.textContent
+ try{
+   await navigator.clipboard.writeText(title)
+   btn.textContent='已复制'
+   btn.disabled=true
+   setTimeout(()=>{btn.textContent=label;btn.disabled=false},1600)
+ }catch{
+   const field=tools.querySelector('input')||document.createElement('input')
+   field.readOnly=true
+   field.value=title
+   field.setAttribute('aria-label','请手动复制题名')
+   tools.append(field)
+   field.focus()
+   field.select()
+ }
+})
 backRef.onclick=()=>{
  backRef.hidden=true
  const row=originLink.closest('section > *')

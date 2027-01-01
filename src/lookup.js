@@ -1,7 +1,16 @@
 // 只解析读者当前指向的段落。用 Range 跨过页码锚点与文献链接，不拆分正文。
 function enableWordLookup(){
  const section=$('section'),tip=$('#wordTip'),cache=new WeakMap()
- let current=null,locked=false,delay
+ let current=null,ipa
+ function pronunciation(source){
+  ipa??=['gb','us'].map(region=>JSON.parse($('#ipa-en-'+region).textContent))
+  const key=source.replaceAll('’',"'").replace(/\s/g,'')
+  const values=ipa.map(dict=>{
+   const word=Object.hasOwn(dict,key)?key:key.toLowerCase()
+   return Object.hasOwn(dict,word)?dict[word]:null
+  })
+  return values.some(Boolean)?{key,values}:null
+ }
  function nodes(el){
   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT)
   let total=0,items=[]
@@ -61,12 +70,17 @@ function enableWordLookup(){
      break
     }
    }
-   return {en,i,left,right,context,phrase,hint:hints.get(String(a)),text,u,v}
+   // 短语共用中文高亮，音标按实际点到的词取；缩写则按整体读。
+   const unit=left.toString()
+   const offset=Math.min(index-start,unit.length-1)
+   const token=Array.from(unit.matchAll(/[A-Za-z]+(?:[-’'][A-Za-z]+)*/g))
+    .find(m=>offset>=m.index&&offset<=m.index+m[0].length)
+   const sound=pronunciation(unit)||(token&&!/\d/.test(unit)&&pronunciation(token[0]))
+   return {en,i,left,right,context,phrase,hint:hints.get(String(a)),text,u,v,sound}
   }
  }
  function reset(){
-  clearTimeout(delay)
-  current=null;locked=false;tip.hidden=true
+  current=null;tip.hidden=true
   for(const name of ['word-en','word-zh','word-context'])CSS.highlights?.delete(name)
  }
  function position(){
@@ -81,20 +95,37 @@ function enableWordLookup(){
   }
   if(rect.bottom<65||rect.top>innerHeight){tip.hidden=true;return}
   tip.hidden=false
-  tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,rect.left+(rect.width-tip.offsetWidth)/2))+'px'
+  // 侧栏展开时以实际可见的阅读区域为边界，收起后恢复整个视口。
+  const minLeft=$('#sidebar').getBoundingClientRect().right+8
+  const maxRight=document.documentElement.clientWidth-8
+  tip.style.maxWidth=Math.min(310,innerWidth*.9,maxRight-minLeft)+'px'
+  const center=rect.left+(rect.width-tip.offsetWidth)/2
+  tip.style.left=Math.max(minLeft,Math.min(maxRight-tip.offsetWidth,center))+'px'
   const top=rect.top-tip.offsetHeight-7
   tip.style.top=Math.max(8,Math.min(innerHeight-tip.offsetHeight-8,top>68?top:rect.bottom+6))+'px'
  }
- function show(pair,pin){
-  if(!pair){reset();return}
-  if(current?.en===pair.en&&current.i===pair.i&&locked===pin)return
-  reset();current=pair;locked=pin
+ function show(pair){
+  reset()
+  current=pair
   const {left,right,context,phrase,hint,text,u,v}=pair
   const meaning=document.createElement('span')
   const retained=!context&&left.toString().replace(/[’']s$/i,'').toLowerCase()===right.toString().toLowerCase()
   meaning.textContent=context?(hint?'常用义：'+hint:'未找到独立译词'):retained?'译文保留原文':right.toString()
-  tip.classList.toggle('locked',pin)
   tip.replaceChildren(meaning)
+  if(pair.sound){
+   const sounds=document.createElement('div')
+   sounds.className='sounds'
+   pair.sound.values.forEach((value,i)=>{
+    if(!value)return
+    const item=document.createElement('span'),label=document.createElement('b')
+    item.className='ipa'
+    label.textContent=i?'美':'英'
+    item.setAttribute('aria-label',(i?'美式':'英式')+'音标 '+value)
+    item.append(label,'/'+value+'/')
+    sounds.append(item)
+   })
+   tip.prepend(sounds)
+  }
   function note(label){
    const line=document.createElement('small')
    line.textContent=label
@@ -105,7 +136,7 @@ function enableWordLookup(){
   if(context){
    const excerpt=right.toString()
    note('语境参考：'+excerpt.slice(0,48)+(excerpt.length>48?'…':''))
-  }else if(!retained&&!phrase&&(pin||innerWidth<=760||right.getBoundingClientRect().bottom>innerHeight||right.getBoundingClientRect().top<68)){
+  }else if(!retained&&!phrase){
    // 屏幕狭窄或译文在视口外时，仍然能读到实际译法和前后文。
    const lo=Math.max(0,u-11),hi=Math.min(text.length,v+11)
    if(lo<u||hi>v){
@@ -115,46 +146,32 @@ function enableWordLookup(){
     tip.append(line)
    }
   }
-  if(pin){
-   const jump=document.createElement('button')
-   pair.jump=jump
-   jump.type='button'
-   jump.onclick=()=>{
-    pair.atTranslation=!pair.atTranslation
-    const range=pair.atTranslation?right:left
-    const rect=range.getClientRects()[0]
-    if(!rect){reset();return}
-    window.scrollBy({top:rect.top-innerHeight*.42,behavior:'instant'})
-    position()
-   }
-   tip.append(jump)
+  const jump=document.createElement('button')
+  pair.jump=jump
+  jump.type='button'
+  jump.onclick=()=>{
+   pair.atTranslation=!pair.atTranslation
+   const range=pair.atTranslation?right:left
+   const rect=range.getClientRects()[0]
+   if(!rect){reset();return}
+   window.scrollBy({top:rect.top-innerHeight*.42,behavior:'instant'})
+   position()
   }
-  const paint=()=>{
-   if(CSS.highlights){
-    CSS.highlights.set('word-en',new Highlight(left))
-    CSS.highlights.set(context?'word-context':'word-zh',new Highlight(right))
-   }
-   if(pin||context)position()
-   else delay=setTimeout(position,260)
+  tip.append(jump)
+  if(CSS.highlights){
+   CSS.highlights.set('word-en',new Highlight(left))
+   CSS.highlights.set(context?'word-context':'word-zh',new Highlight(right))
   }
-  // 鼠标移过冠词等无独立译词的片段时，不让整句反复闪烁。
-  if(context&&!pin)delay=setTimeout(paint,350)
-  else paint()
+  position()
  }
- section.addEventListener('pointermove',e=>{
-  if(locked||e.pointerType==='touch')return
-  if(e.buttons){reset();return}
-  show(findWord(e),false)
- })
- section.addEventListener('pointerleave',()=>{if(!locked)reset()})
  document.addEventListener('click',e=>{
   if(tip.contains(e.target))return
   const pair=section.contains(e.target)?findWord(e):null
-  if(locked&&pair&&pair.en===current.en&&pair.i===current.i)reset()
-  else show(pair,true)
+  if(!pair||(pair.en===current?.en&&pair.i===current.i&&pair.sound?.key===current.sound?.key))reset()
+  else show(pair)
  },true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')reset()})
- addEventListener('scroll',()=>locked?position():reset(),{passive:true})
+ addEventListener('scroll',position,{passive:true})
  addEventListener('resize',reset)
 }
 enableWordLookup()

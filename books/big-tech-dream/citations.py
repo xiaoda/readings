@@ -100,31 +100,68 @@ def matches(s,pattern):
 def external(url,label,attrs=''):
     return f'<a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer" {attrs}>{label}</a>'
 
+# 中文论文的英文著录题名往往无法在国内数据库命中。
+CHINESE_TITLES = {
+    17: '“数字控制”下的劳动秩序——外卖骑手的劳动控制研究',
+    74: '新型劳动时间控制与虚假自由——外卖骑手的劳动过程研究',
+    144: '致富神话与技术符号秩序——论我国互联网企业的劳资关系',
+    154: '浪潮之巅',
+    157: '腾讯传：1998—2016 中国互联网公司进化论',
+    167: '反思与重构：竞业限制协议效力审查规则',
+    171: '市场生计不确定性操纵与平台劳动过程治理——基于两家代驾平台的比较研究',
+}
+ALTERNATIVES = {
+    83: [('https://src.ruc.edu.cn/CN/volumn/volumn_49.shtml','期刊目录')],
+    144: [('https://ir.pku.edu.cn/handle/20.500.11897/217265','北大机构库')],
+    167: [('https://m.fx361.com/news/2023/0505/22309272.html','参考网阅读')],
+    171: [('https://src.ruc.edu.cn/CN/Y2024/V12/I5/116','期刊页面'),
+          ('https://ir.pku.edu.cn/handle/20.500.11897/724910','北大机构库')],
+}
+
+def baidu(i,r):
+    return 'https://xueshu.baidu.com/s?wd='+quote(CHINESE_TITLES.get(i,r['title']))
+
 def bibliography(i,s,records):
     r=records[i]
     review=r['review']
-    links=''
+    links=''.join(external(url,label+' ↗') for url,label in ALTERNATIVES.get(i,()))
     if r['link']:
         primary='class="readable"' if review['kind'] in ('PDF','网页阅读') else ''
-        links=external(r['link'],r['label']+' ↗',primary)
+        label='人大社会学视野网' if i in (17,74,144,171) else r['label']
+        source=external(r['link'],label+' ↗',primary)
+        links=source+links if primary else links+source
     if review['backup']:
         label='DOI' if 'doi.org/' in review['backup'] else '原始来源'
         links+=external(review['backup'],label+' ↗')
-    links+=external(r['search'],'谷歌学术 ↗','title="该站点可能限流或要求验证"')
+    title=CHINESE_TITLES.get(i,r['title'])
+    search=external(baidu(i,r),'百度学术 ↗')
+    search+=external('https://www.baidu.com/s?wd='+quote(title+' site:edu.cn'),'国内高校 ↗')
+    search+=external('https://www.baidu.com/s?wd='+quote(title+' filetype:pdf'),'搜 PDF ↗')
+    search+=external('https://cn.bing.com/search?q='+quote(title),'必应 ↗')
+    search+=external(r['search'],'谷歌学术 ↗')
+    catalogs=external('https://www.cnki.net/','中国知网 ↗')
+    catalogs+=external('https://www.ncpssd.cn/','国家哲社文献中心 ↗')
+    catalogs+=external('https://www.nlc.cn/','国家图书馆 ↗')
     desc=s.split('Available at:')[0].strip()
     if '(Accessed' in s:
         desc+=' (Accessed'+s.split('(Accessed',1)[1]
     note=html.escape(review['note'])
+    if i in ALTERNATIVES or i in (17,74):
+        note='站点可能限制访问。如打不开，请尝试按题名检索。'
     return (f'<span class="ref-text">{desc}</span>'
             f'<span class="ref-links">{links}</span>'
-            f'<span class="ref-note">{note}</span>')
+            f'<span class="ref-note">{note}</span>'
+            f'<span class="ref-tools" data-title="{html.escape(title)}">'
+            f'<span class="ref-note">按题名检索</span><span class="ref-links">{search}</span>'
+            f'<span class="ref-note">复制题名后到以下网站检索</span>'
+            f'<span class="ref-links">{catalogs}</span></span>')
 
 def annotate(en,zh,pattern,records):
     found=list(matches(en,pattern))
     def anchor(value,i):
         r=records[i]
         attrs=f'class="cite" data-ref="{i}" aria-haspopup="dialog" title="查看文献：{html.escape(r["title"])}"'
-        return external(r['link'] or r['search'],value,attrs)
+        return external(r['link'] or baidu(i,r),value,attrs)
 
     # 译文可能漏译、重排或重复年份，仅在同段同年次数一致时对齐。
     years={}

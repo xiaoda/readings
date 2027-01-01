@@ -36,8 +36,16 @@ def build_book(folder, meta, fields):
         raise FileNotFoundError(f"{folder.name}: 缺少 assets/original.pdf")
     nav = dict(titles=meta["chapters"], firstNumbered=meta.get("firstNumbered", 0),
                lastNumbered=meta.get("lastNumbered", len(meta["chapters"]) - 1))
+    def ipa(region):
+        if "data-pairs=" not in body:
+            return "{}"
+        entries = json.loads(read(SRC / f"ipa-en-{region}.json"))
+        return json.dumps(entries, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+
     page = render("reader.html.in", {
         **fields, "BODY": body,
+        "IPA_GB": ipa("gb"), "IPA_US": ipa("us"),
+        "IPA_NOTICES": read(SRC / "ipa-notices.txt") if "data-pairs=" in body else "",
         "NAV": json.dumps(nav, ensure_ascii=False).replace("<", r"\u003c"),
         "BIO": read(folder / "bio.html") if (folder / "bio.html").exists() else "",
         "CUSTOM": read(folder / "custom.js") if (folder / "custom.js").exists() else "",
