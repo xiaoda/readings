@@ -2793,9 +2793,11 @@ function enableWordLookup(){
  }
  document.addEventListener('click',e=>{
   if(tip.contains(e.target))return
+  // 弹窗可见时，外部点击只结束本次查词，不在同一次点击中查询新词。
+  if(!tip.hidden){reset();return}
   const pair=section.contains(e.target)?findWord(e):null
-  if(!pair||(pair.en===current?.en&&pair.i===current.i&&pair.sound?.key===current.sound?.key))reset()
-  else show(pair)
+  if(pair)show(pair)
+  else reset()
  },true)
  document.addEventListener('keydown',e=>{if(e.key==='Escape')reset()})
  addEventListener('scroll',position,{passive:true})
